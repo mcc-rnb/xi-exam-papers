@@ -388,7 +388,7 @@ const papers = [
     label: '试卷一',
     short: 'A卷',
     title: '《习近平新时代中国特色社会主义思想概论》期末模拟试卷（一）',
-    subtitle: '期末模拟 · 闭卷',
+    subtitle: '2026—2027学年第一学期 · 闭卷',
     notes,
     sections: [
       objectiveSection('single', '一、单项选择题', '20小题，每小题1分，共20分', A_SINGLE, 'single', 1),
@@ -403,7 +403,7 @@ const papers = [
     label: '试卷二',
     short: 'B卷',
     title: '《习近平新时代中国特色社会主义思想概论》期末模拟试卷（二）',
-    subtitle: '期末模拟 · 闭卷',
+    subtitle: '2026—2027学年第一学期 · 闭卷',
     notes,
     sections: [
       objectiveSection('single', '一、单项选择题', '20小题，每小题1分，共20分', B_SINGLE, 'single', 1),
