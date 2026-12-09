@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238c2f2f'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fffdf8' font-family='serif'%3E%E4%B9%A0%3C/text%3E%3C/svg%3E">
 <title>习近平新时代中国特色社会主义思想概论 · 期末模拟卷</title>
-<meta name="description" content="《习近平新时代中国特色社会主义思想概论》期末模拟试卷两套，含单选、多选、简答、论述与材料分析题，参考答案可折叠。">
+<meta name="description" content="《习近平新时代中国特色社会主义思想概论》期末模拟试卷两套，含单选、多选、简答、论述与材料分析题；支持在线作答判题、底部翻题、答案折叠与打印。">
 <style>
 :root{
   --ink:#241d18;
@@ -32,6 +32,7 @@ body{
     var(--bg);
   font-family:var(--serif);
   line-height:1.78;
+  padding-bottom:calc(82px + env(safe-area-inset-bottom));
   -webkit-font-smoothing:antialiased;
 }
 button{font:inherit}
@@ -279,16 +280,67 @@ button{font:inherit}
 .opts{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:7px 24px;
-  margin:10px 0 0 2.35em;
+  gap:9px 18px;
+  margin:12px 0 0 2.35em;
 }
 .opt{
+  appearance:none;
+  -webkit-appearance:none;
   display:flex;
   align-items:flex-start;
-  gap:8px;
+  gap:10px;
+  width:100%;
+  padding:11px 13px;
+  border:1px solid #e0d2c1;
+  border-radius:9px;
+  background:#fffdf8;
+  color:var(--ink);
+  cursor:pointer;
+  text-align:left;
+  font-family:var(--serif);
   font-size:15.5px;
-  line-height:1.7;
+  line-height:1.65;
+  transition:border-color .16s ease,background .16s ease,box-shadow .16s ease,transform .12s ease;
 }
+.opt:hover{border-color:#c9ad92;background:#fdf6eb}
+.opt:active{transform:translateY(1px)}
+.opt.is-selected{border-color:var(--primary);background:var(--primary-soft);box-shadow:inset 0 0 0 1px var(--primary)}
+.opt.is-correct{border-color:#2f7d4f;background:#eaf6ee;color:#1f5d3a;box-shadow:inset 0 0 0 1px rgba(47,125,79,.35)}
+.opt.is-wrong{border-color:#b33a3a;background:#fbeaea;color:#8f2020;box-shadow:inset 0 0 0 1px rgba(179,58,58,.35)}
+.opt.is-correct .opt-label{background:#2f7d4f;border-color:#2f7d4f;color:#fff}
+.opt.is-wrong .opt-label{background:#b33a3a;border-color:#b33a3a;color:#fff}
+.opt:disabled{cursor:default;opacity:1}
+.opt-text{flex:1}
+.q[data-locked="true"] .opt{pointer-events:none}
+.q.is-current{background:linear-gradient(90deg,rgba(140,47,47,.045),rgba(140,47,47,0) 55%);box-shadow:-6px 0 0 rgba(140,47,47,.5)}
+.q-actions{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  min-height:30px;
+  margin:10px 0 0 2.35em;
+}
+.submit-btn{
+  appearance:none;
+  border:0;
+  border-radius:999px;
+  padding:8px 20px;
+  background:var(--primary);
+  color:#fff;
+  font-family:var(--sans);
+  font-size:13px;
+  line-height:1.2;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(104,33,33,.18);
+  transition:background .16s ease,opacity .16s ease;
+}
+.submit-btn:hover:not(:disabled){background:var(--primary-dark)}
+.submit-btn:disabled{background:#d8cbbc;cursor:not-allowed;box-shadow:none}
+.submit-btn[hidden]{display:none}
+.q-result{font-family:var(--sans);font-size:13px;color:var(--muted)}
+.q-result.is-ok{color:#2f7d4f;font-weight:600}
+.q-result.is-bad{color:#b33a3a;font-weight:600}
 .opt-label{
   flex:0 0 auto;
   width:22px;
@@ -386,6 +438,53 @@ details.answer summary:hover{background:#f7eee3}
   color:var(--primary-dark);
   letter-spacing:.16em;
 }
+.bottom-nav{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:60;
+  background:rgba(255,253,248,.97);
+  border-top:1px solid var(--line);
+  box-shadow:0 -8px 24px rgba(60,42,24,.08);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.bottom-nav-inner{
+  max-width:960px;
+  margin:0 auto;
+  padding:9px 20px calc(9px + env(safe-area-inset-bottom));
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.nav-btn{
+  appearance:none;
+  border:1px solid #d8c8b7;
+  border-radius:999px;
+  padding:9px 18px;
+  background:#fffaf2;
+  color:var(--primary-dark);
+  font-family:var(--sans);
+  font-size:13px;
+  line-height:1.2;
+  cursor:pointer;
+  transition:background .16s ease,border-color .16s ease,opacity .16s ease;
+  white-space:nowrap;
+}
+.nav-btn:hover:not(:disabled){background:var(--primary-soft);border-color:#c9b29e}
+.nav-btn:disabled{opacity:.38;cursor:not-allowed}
+.nav-btn.primary{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(104,33,33,.18)}
+.nav-btn.primary:hover:not(:disabled){background:var(--primary-dark)}
+.nav-progress{
+  flex:1;
+  text-align:center;
+  font-family:var(--sans);
+  font-size:12px;
+  color:var(--muted);
+  letter-spacing:.04em;
+}
+.nav-progress b{color:var(--primary-dark);font-size:16px;margin-right:2px}
 .page-foot{
   max-width:960px;
   margin:0 auto 40px;
@@ -416,19 +515,24 @@ details.answer summary:hover{background:#f7eee3}
   .section{margin-top:28px}
   .section-title h2{font-size:18px}
   .q-stem{font-size:15.5px}
-  .opts{grid-template-columns:1fr;margin-left:0;gap:5px}
-  .opt{font-size:14.5px}
+  .opts{grid-template-columns:1fr;margin-left:0;gap:8px}
+  .opt{font-size:14.5px;padding:11px 12px}
+  .q-actions{margin-left:0}
   .material,.asks,details.answer{margin-left:0}
   .material{font-size:14px;padding:12px 13px}
   .asks{font-size:14.5px}
   .answer-body{font-size:14px}
+  .bottom-nav-inner{padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:8px}
+  .nav-btn{padding:9px 12px;font-size:12.5px}
+  .nav-progress{font-size:11px}
+  .nav-progress b{font-size:15px}
   .page-foot{font-size:10.5px;padding:0 16px}
 }
 @media print{
   @page{size:A4;margin:16mm 15mm}
   html,body{background:#fff}
-  body{font-size:10.5pt;line-height:1.65}
-  .topbar,.page-foot,.no-print{display:none!important}
+  body{font-size:10.5pt;line-height:1.65;padding-bottom:0}
+  .topbar,.page-foot,.bottom-nav,.q-actions,.no-print{display:none!important}
   .paper{
     max-width:none;
     margin:0;
@@ -447,7 +551,19 @@ details.answer summary:hover{background:#f7eee3}
   .q{padding:9px 0}
   .q-stem{font-size:10.5pt}
   .opts{gap:3px 18px}
-  .opt{font-size:10pt}
+  .opt{
+    display:flex;
+    border:0!important;
+    background:transparent!important;
+    color:#000!important;
+    box-shadow:none!important;
+    padding:2px 0!important;
+    font-size:10pt;
+    pointer-events:none;
+  }
+  .opt.is-selected,.opt.is-correct,.opt.is-wrong{background:transparent!important;color:#000!important;box-shadow:none!important;border:0!important}
+  .opt-label{border:1px solid #999!important;background:transparent!important;color:#000!important}
+  .q.is-current{background:none!important;box-shadow:none!important}
   .material{background:#faf5ec!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   details.answer{display:block;border:0;background:transparent;margin-left:2.35em}
   details.answer > summary{display:none}
@@ -470,6 +586,14 @@ details.answer summary:hover{background:#f7eee3}
 
 <main id="app"></main>
 
+<div class="bottom-nav" id="bottomNav" role="navigation" aria-label="题目导航">
+  <div class="bottom-nav-inner">
+    <button class="nav-btn" id="prevBtn" type="button">← 上一题</button>
+    <div class="nav-progress"><b id="currentNo">1</b><span> / 40 题</span></div>
+    <button class="nav-btn primary" id="nextBtn" type="button">下一题 →</button>
+  </div>
+</div>
+
 <footer class="page-foot"><div>客观题选自课程题库，主观题依据课程重点编写；参考答案仅供复习参考。</div><div>覆盖范围：导论、第一至第十二章、第十七章（不含第十三至十六章）。</div></footer>
 
 <script>window.EXAM_DATA = {
@@ -485,7 +609,8 @@ details.answer summary:hover{background:#f7eee3}
         "本卷共40题，满分100分，考试时间120分钟。",
         "单项选择题每小题只有一个正确选项；多项选择题每小题有两个或两个以上正确选项，多选、错选、漏选均不得分。",
         "简答题、论述题和材料分析题按要点给分，考生只要言之有理、符合题意，可酌情给分。",
-        "答案默认折叠，点击题目下方“参考答案”查看；点击顶部“展开全部答案”可一次展开本卷答案。"
+        "选择题点击选项作答：单选题点选即判，多选题选完点“提交答案”再判；答完自动展开该题答案。主观题答案默认折叠，点击“参考答案”查看。",
+        "页面底部可切换上一题、下一题；点击顶部“展开全部答案”可一次展开本卷答案。"
       ],
       "sections": [
         {
@@ -977,26 +1102,26 @@ details.answer summary:hover{background:#f7eee3}
               "q": "阅读材料，回答问题。",
               "material": "某省把教育、科技、人才作为高质量发展的“一号工程”：支持高校增设人工智能、集成电路、生物医药等紧缺学科，建设省实验室和概念验证中心；实施“揭榜挂帅”，让企业出题、高校院所答题；推进职普融通、产教融合、科教融汇，培养大国工匠和高技能人才；同时强调“为党育人、为国育才”，把立德树人贯穿教育全过程。",
               "asks": [
-                "结合材料，说明为什么要一体推进教育、科技、人才发展。",
-                "结合材料，谈谈如何加快建设教育强国、科技强国、人才强国。"
+                "结合材料，说明教育、科技、人才三者之间的关系，并分析为什么要一体推进教育科技人才发展、怎样推进。"
               ],
               "answer": [
-                "（1）① 教育、科技、人才是全面建设社会主义现代化国家的基础性、战略性支撑。② 科技是第一生产力、人才是第一资源、创新是第一动力。③ 三者内在一致、相互支撑：科技创新靠人才，人才培养靠教育。④ 一体推进能够形成推动高质量发展的倍增效应，开辟发展新领域新赛道、塑造发展新动能新优势。",
-                "（2）① 坚持教育优先发展、科技自立自强、人才引领驱动，加快建设教育强国、科技强国、人才强国。② 落实立德树人根本任务，坚持为党育人、为国育才。③ 加强基础研究和战略科技力量，健全新型举国体制，打好关键核心技术攻坚战。④ 深化教育科技人才体制机制一体改革，推进职普融通、产教融合、科教融汇。⑤ 完善人才战略布局，自主培养拔尖创新人才，聚天下英才而用之。"
+                "关系：教育、科技、人才是全面建设社会主义现代化国家的基础性、战略性支撑，三者内在一致、相互支撑——教育培养人才，人才支撑科技，科技引领发展。",
+                "为什么：一体推进才能形成推动高质量发展的倍增效应，开辟发展新领域新赛道、塑造发展新动能新优势。",
+                "怎么办：坚持教育优先发展、科技自立自强、人才引领驱动；落实立德树人根本任务；加强基础研究和战略科技力量；深化教育科技人才体制机制一体改革，推进职普融通、产教融合、科教融汇；自主培养拔尖创新人才。"
               ],
               "type": "material",
               "n": 39
             },
             {
-              "q": "阅读材料，回答问题。",
-              "material": "某县过去靠开矿、办小工厂增加收入，山体破坏、河水浑浊。近年来，县里关停污染企业，实施矿山生态修复，落实河长制、林长制，划定生态保护红线；同时发展生态旅游、林下经济和特色农产品，村民收入不降反增。县里还建设污水处理厂、垃圾分类设施，倡导绿色生活方式。",
+              "q": "阅读材料，完成下列要求。",
+              "material": "60多年来，塞罕坝林场三代建设者在“黄沙遮天日，飞鸟无栖树”的荒原上植树造林，把荒山秃岭变成百万亩林海。他们住马架子、睡地窨子、喝冰雪水、吃黑莜面，克服高寒、风沙、病虫害等困难，创造了荒原变林海的绿色奇迹。如今，塞罕坝成为京津冀生态屏障，林场职工发展林下经济、生态旅游，带动周边群众增收。",
               "asks": [
-                "结合材料，说明为什么“绿水青山就是金山银山”。",
-                "结合材料，谈谈如何推进人与自然和谐共生的现代化。"
+                "结合材料，说明塞罕坝建设者的选择体现了个人理想与国家发展、生态保护与经济发展之间的什么关系，并分析为什么要弘扬塞罕坝精神、新时代青年应怎样践行。"
               ],
               "answer": [
-                "（1）① 生态兴则文明兴，生态衰则文明衰。② 保护生态环境就是保护生产力，改善生态环境就是发展生产力。③ 良好生态环境是最普惠的民生福祉。④ 材料中关停污染企业、修复生态，短期可能减少收入，但换来了生态旅游、林下经济等新产业，实现了生态保护与经济发展、民生改善的良性循环。",
-                "（2）① 坚持人与自然和谐共生，牢固树立和践行绿水青山就是金山银山的理念。② 坚持节约优先、保护优先、自然恢复为主的方针，统筹山水林田湖草沙一体化保护和系统治理。③ 加快发展方式绿色转型，推动产业结构、能源结构优化，积极稳妥推进碳达峰碳中和。④ 健全生态文明制度体系，落实生态保护红线、河长制、林长制等制度。⑤ 倡导绿色生活方式，形成全社会共同参与的良好风尚。"
+                "关系：个人理想与国家发展相互依存、相互促进，个人理想融入国家发展才能获得广阔舞台；生态保护与经济发展辩证统一，保护生态环境就是保护生产力，改善生态环境就是发展生产力。塞罕坝从荒原变林海，既筑牢生态屏障，又通过林下经济、生态旅游带动群众增收，实现了生态效益、经济效益、社会效益的统一。",
+                "为什么：塞罕坝精神体现牢记使命、艰苦创业、绿色发展的精神品格，是中国共产党人精神谱系的重要组成部分；推进中国式现代化、建设美丽中国，仍然需要这种艰苦奋斗、久久为功的精神。",
+                "怎么办：青年要坚定理想信念，把个人理想融入党和国家事业；要吃苦耐劳、脚踏实地，在基层和艰苦岗位磨炼；要树立绿水青山就是金山银山的理念，践行绿色生活方式；要练就过硬本领，为高质量发展和美丽中国建设贡献力量。"
               ],
               "type": "material",
               "n": 40
@@ -1015,7 +1140,8 @@ details.answer summary:hover{background:#f7eee3}
         "本卷共40题，满分100分，考试时间120分钟。",
         "单项选择题每小题只有一个正确选项；多项选择题每小题有两个或两个以上正确选项，多选、错选、漏选均不得分。",
         "简答题、论述题和材料分析题按要点给分，考生只要言之有理、符合题意，可酌情给分。",
-        "答案默认折叠，点击题目下方“参考答案”查看；点击顶部“展开全部答案”可一次展开本卷答案。"
+        "选择题点击选项作答：单选题点选即判，多选题选完点“提交答案”再判；答完自动展开该题答案。主观题答案默认折叠，点击“参考答案”查看。",
+        "页面底部可切换上一题、下一题；点击顶部“展开全部答案”可一次展开本卷答案。"
       ],
       "sections": [
         {
@@ -1025,7 +1151,7 @@ details.answer summary:hover{background:#f7eee3}
           "questions": [
             {
               "type": "single",
-              "q": "（ ）把习近平新时代中国特色社会主义思想确立为党必须长期坚持的思想并写入党章。",
+              "q": "（ ）把习近平新时代中国特色社会主义思想确立为党必须长期坚持的指导思想并写入党章。",
               "opts": [
                 "党的十八大",
                 "党的十九大",
@@ -1037,7 +1163,7 @@ details.answer summary:hover{background:#f7eee3}
             },
             {
               "type": "single",
-              "q": "（ ）宣布，中国特色社会主义进入了新时代，这是我国发展新的历史方位。",
+              "q": "（ ）作出中国特色社会主义进入新时代的重大政治论断，这是我国发展新的历史方位。",
               "opts": [
                 "党的十七大",
                 "党的十八大",
@@ -1085,7 +1211,7 @@ details.answer summary:hover{background:#f7eee3}
             },
             {
               "type": "single",
-              "q": "中国共产党是以（ ）为根本组织原则和领导制度。",
+              "q": "中国共产党的根本组织原则和领导制度是（ ）。",
               "opts": [
                 "群众路线",
                 "民主集中制",
@@ -1510,26 +1636,26 @@ details.answer summary:hover{background:#f7eee3}
               "q": "阅读材料，回答问题。",
               "material": "某市博物馆推出“夜游博物馆”、沉浸式展览和文创产品，让文物“活起来”；中小学开展非遗进校园、戏曲进课堂；短视频平台上，国潮服饰、传统节日、古籍修复等内容受到年轻人追捧。与此同时，个别网络作品存在恶搞经典、歪曲历史、泛娱乐化等问题。",
               "asks": [
-                "结合材料，说明为什么要坚定文化自信。",
-                "结合材料，谈谈如何推动中华优秀传统文化创造性转化、创新性发展。"
+                "结合材料，说明文化自信与中华优秀传统文化之间的关系，并分析为什么要坚定文化自信、怎样推动中华优秀传统文化创造性转化、创新性发展。"
               ],
               "answer": [
-                "（1）① 文化自信是一个国家、一个民族发展中更基本、更深沉、更持久的力量。② 坚定文化自信，事关国运兴衰、事关文化安全、事关民族精神独立性。③ 中华优秀传统文化是中华民族的根和魂，是中国特色社会主义植根的文化沃土。④ 坚定文化自信，才能坚持走自己的路，建设中华民族现代文明。",
-                "（2）① 坚持马克思主义在意识形态领域指导地位，树立正确的历史观、民族观、国家观、文化观。② 坚持创造性转化、创新性发展，取其精华、去其糟粕，使中华优秀传统文化与当代文化相适应、与现代社会相协调。③ 推动文化事业和文化产业繁荣发展，运用博物馆、非遗、短视频等载体，让传统文化融入日常生活。④ 坚持以人民为中心的创作导向，把社会效益放在首位，抵制恶搞经典、歪曲历史等错误倾向。⑤ 加强国际传播，讲好中国故事，提升国家文化软实力。"
+                "关系：文化自信是一个国家、一个民族发展中更基本、更深沉、更持久的力量；中华优秀传统文化是中华民族的根和魂，是文化自信的深厚基础。坚定文化自信，才能推动中华优秀传统文化创造性转化、创新性发展；推动传统文化活起来，又能进一步增强文化自信。",
+                "为什么：坚定文化自信，事关国运兴衰、事关文化安全、事关民族精神独立性，是建设社会主义文化强国、建设中华民族现代文明的需要。",
+                "怎么办：坚持马克思主义在意识形态领域指导地位；坚持创造性转化、创新性发展，取其精华、去其糟粕；发展文化事业和文化产业，运用博物馆、非遗、短视频等载体让传统文化融入日常生活；坚持以人民为中心的创作导向，抵制恶搞经典、歪曲历史；加强国际传播，提升国家文化软实力。"
               ],
               "type": "material",
               "n": 39
             },
             {
-              "q": "阅读材料，回答问题。",
-              "material": "某街道建立“社区议事厅”，由社区党组织牵头，居民代表、物业、业委会、驻区单位共同商议停车管理、加装电梯、养老服务等事项；推行“网格化+数字化”，网格员及时收集诉求，小事不出网格、大事不出社区；设立矛盾纠纷调解室，邀请律师、乡贤、志愿者参与调解。",
+              "q": "阅读材料，完成下列要求。",
+              "material": "黄文秀从北京师范大学硕士毕业后，放弃留在大城市的机会，回到家乡广西百色，担任贫困村第一书记。她挨家挨户走访，绘制“民情地图”，带领群众发展砂糖橘、八角、杉木等产业，使全村贫困发生率从22.88%降到2.71%。2019年6月17日凌晨，她在连夜返回驻村岗位途中遭遇山洪，不幸牺牲，年仅30岁。她曾说：“百色是革命老区，我是从贫困山区走出来的，我就是要回来的人。”",
               "asks": [
-                "结合材料，说明为什么要加强和创新基层社会治理。",
-                "结合材料，谈谈如何构建共建共治共享的社会治理格局。"
+                "结合材料，说明黄文秀的人生选择体现了个人价值与人民利益、青春奋斗与乡村振兴之间的什么关系，并分析为什么要弘扬黄文秀同志的崇高精神、新时代青年应怎样践行。"
               ],
               "answer": [
-                "（1）① 基层治理是国家治理的基石，基层稳则天下安。② 加强和创新基层社会治理，是推进国家治理体系和治理能力现代化的重要内容。③ 有利于及时回应群众诉求、化解社会矛盾、维护社会和谐稳定。④ 有利于坚持以人民为中心，打通服务群众“最后一公里”。",
-                "（2）① 坚持党建引领，发挥基层党组织领导核心作用。② 坚持共建共治共享，完善党委领导、政府负责、民主协商、社会协同、公众参与、法治保障、科技支撑的社会治理体系。③ 健全基层群众自治机制，发挥居民议事会、业委会、物业、社会组织等作用。④ 坚持自治、法治、德治相结合，推进网格化、精细化、信息化治理。⑤ 完善矛盾纠纷多元化解机制，建设人人有责、人人尽责、人人享有的社会治理共同体。"
+                "关系：个人价值与人民利益相互统一，人的价值在于创造价值、奉献社会，把个人追求融入人民利益才能实现更有意义的人生；青春奋斗与乡村振兴相互促进，乡村振兴需要青年人才，青年也在基层实践中增长才干、实现价值。黄文秀放弃大城市机会回到家乡，把青春献给脱贫攻坚，正是二者统一的体现。",
+                "为什么：黄文秀同志身上体现不忘初心、牢记使命，勇于担当、甘于奉献，扎根基层、服务人民的精神品格；推进乡村全面振兴、实现共同富裕，需要更多青年投身基层、担当作为。",
+                "怎么办：青年要坚定理想信念，厚植人民情怀；勇于到基层和艰苦地方去，在实践中学本领、长才干；担当作为，解决群众急难愁盼问题；把个人理想融入强国建设、民族复兴伟业。"
               ],
               "type": "material",
               "n": 40
@@ -1549,7 +1675,14 @@ details.answer summary:hover{background:#f7eee3}
   var tabs = document.getElementById('tabs');
   var toggleAllBtn = document.getElementById('toggleAll');
   var printBtn = document.getElementById('printBtn');
+  var bottomNav = document.getElementById('bottomNav');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var currentNoEl = document.getElementById('currentNo');
   var validIds = DATA.papers.map(function (paper) { return paper.id; });
+  var state = { paperId: null, indices: {} };
+  var autoScrollUntil = 0;
+  var scrollTicking = false;
 
   function escapeHtml(value) {
     return String(value)
@@ -1577,26 +1710,39 @@ details.answer summary:hover{background:#f7eee3}
   }
 
   function renderQuestion(question, paperId) {
-    var html = '<article class="q" id="q-' + paperId + '-' + question.n + '">';
+    var html = '<article class="q" id="q-' + paperId + '-' + question.n +
+      '" data-n="' + question.n + '" data-type="' + question.type +
+      '" data-answer="' + escapeHtml(question.ans || '') + '">';
     html += '<div class="q-head"><span class="q-no">' + question.n + '.</span><div class="q-stem">';
 
     if (question.type === 'material') {
       html += '<p>' + escapeHtml(question.q) + '</p></div></div>';
       html += '<div class="material"><span class="material-label">材料</span>' + escapeHtml(question.material) + '</div>';
       html += '<div class="asks">';
-      question.asks.forEach(function (ask, index) {
-        html += '<p><span class="subq">（' + (index + 1) + '）</span>' + escapeHtml(ask) + '</p>';
-      });
+      if (question.asks.length === 1) {
+        html += '<p>' + escapeHtml(question.asks[0]) + '</p>';
+      } else {
+        question.asks.forEach(function (ask, index) {
+          html += '<p><span class="subq">（' + (index + 1) + '）</span>' + escapeHtml(ask) + '</p>';
+        });
+      }
       html += '</div>';
     } else {
       html += '<p>' + escapeHtml(question.q) + '</p></div></div>';
       if (question.opts && question.opts.length) {
-        html += '<div class="opts">';
+        html += '<div class="opts" role="group" aria-label="第' + question.n + '题选项">';
         question.opts.forEach(function (option, index) {
-          html += '<div class="opt"><span class="opt-label">' + letterAt(index) + '</span><span>' +
-            escapeHtml(option) + '</span></div>';
+          var letter = letterAt(index);
+          html += '<button class="opt" type="button" data-letter="' + letter + '" aria-pressed="false">' +
+            '<span class="opt-label">' + letter + '</span>' +
+            '<span class="opt-text">' + escapeHtml(option) + '</span></button>';
         });
         html += '</div>';
+        html += '<div class="q-actions">';
+        if (question.type === 'multi') {
+          html += '<button class="submit-btn" type="button" disabled>提交答案</button>';
+        }
+        html += '<span class="q-result" aria-live="polite"></span></div>';
       }
     }
 
@@ -1616,7 +1762,8 @@ details.answer summary:hover{background:#f7eee3}
     html += '<div class="info-line"><span>姓名：____________</span><span>学号：____________</span><span>班级：____________</span></div>';
     html += '<div class="notice"><strong>考试说明</strong><ol>';
     paper.notes.forEach(function (note) {
-      html += '<li>' + escapeHtml(note) + '</li>';
+      var screenOnly = note.indexOf('选择题点击') === 0 || note.indexOf('页面底部') === 0;
+      html += '<li' + (screenOnly ? ' class="no-print"' : '') + '>' + escapeHtml(note) + '</li>';
     });
     html += '</ol></div>';
 
@@ -1643,6 +1790,17 @@ details.answer summary:hover{background:#f7eee3}
     return document.querySelector('.paper:not([hidden])');
   }
 
+  function questionsOfCurrentPaper() {
+    var paper = visiblePaper();
+    return paper ? Array.prototype.slice.call(paper.querySelectorAll('.q')) : [];
+  }
+
+  function currentIndex() {
+    var total = questionsOfCurrentPaper().length;
+    if (!total) return 0;
+    return Math.max(0, Math.min(total - 1, state.indices[state.paperId] || 0));
+  }
+
   function updateToggleLabel() {
     var paper = visiblePaper();
     if (!paper) return;
@@ -1651,6 +1809,76 @@ details.answer summary:hover{background:#f7eee3}
       return item.open;
     });
     toggleAllBtn.textContent = allOpen ? '收起全部答案' : '展开全部答案';
+  }
+
+  function updateNav() {
+    var questions = questionsOfCurrentPaper();
+    if (!questions.length) return;
+    var index = currentIndex();
+    currentNoEl.textContent = index + 1;
+    prevBtn.disabled = index <= 0;
+    nextBtn.disabled = index >= questions.length - 1;
+    questions.forEach(function (question, i) {
+      question.classList.toggle('is-current', i === index);
+    });
+  }
+
+  function scrollToQuestion(question) {
+    var topbar = document.querySelector('.topbar');
+    var headerHeight = topbar ? topbar.getBoundingClientRect().height : 0;
+    var navHeight = bottomNav ? bottomNav.getBoundingClientRect().height : 0;
+    var available = Math.max(240, window.innerHeight - headerHeight - navHeight - 24);
+    var rect = question.getBoundingClientRect();
+    var top = window.scrollY + rect.top;
+    var target;
+    if (rect.height <= available) {
+      target = top - headerHeight - Math.max(12, (available - rect.height) / 2);
+    } else {
+      target = top - headerHeight - 14;
+    }
+    autoScrollUntil = Date.now() + 1200;
+    window.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
+  }
+
+  function setCurrentIndex(index, shouldScroll) {
+    var questions = questionsOfCurrentPaper();
+    if (!questions.length) return;
+    index = Math.max(0, Math.min(questions.length - 1, index));
+    state.indices[state.paperId] = index;
+    updateNav();
+    if (shouldScroll) scrollToQuestion(questions[index]);
+  }
+
+  function markQuestion(article, selected) {
+    var correct = (article.getAttribute('data-answer') || '').split('').filter(Boolean);
+    var isCorrect = correct.length === selected.length && correct.every(function (letter) {
+      return selected.indexOf(letter) !== -1;
+    });
+    article.querySelectorAll('.opt').forEach(function (button) {
+      var letter = button.getAttribute('data-letter');
+      button.classList.remove('is-selected');
+      if (correct.indexOf(letter) !== -1) {
+        button.classList.add('is-correct');
+      } else if (selected.indexOf(letter) !== -1) {
+        button.classList.add('is-wrong');
+      }
+      button.disabled = true;
+      button.setAttribute('aria-pressed', selected.indexOf(letter) !== -1 ? 'true' : 'false');
+    });
+    article.setAttribute('data-locked', 'true');
+    var result = article.querySelector('.q-result');
+    if (result) {
+      result.textContent = isCorrect ? '回答正确' : '回答错误，正确答案：' + correct.join('');
+      result.className = 'q-result ' + (isCorrect ? 'is-ok' : 'is-bad');
+    }
+    var submit = article.querySelector('.submit-btn');
+    if (submit) {
+      submit.disabled = true;
+      submit.hidden = true;
+    }
+    var details = article.querySelector('details.answer');
+    if (details) details.open = true;
+    updateToggleLabel();
   }
 
   function activatePaper(id, shouldScroll) {
@@ -1666,9 +1894,13 @@ details.answer summary:hover{background:#f7eee3}
     if (window.location.hash !== '#' + id) {
       history.replaceState(null, '', '#' + id);
     }
+    state.paperId = id;
+    state.indices[id] = 0;
     updateToggleLabel();
+    updateNav();
     if (shouldScroll) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      autoScrollUntil = Date.now() + 1200;
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
   }
 
@@ -1682,6 +1914,7 @@ details.answer summary:hover{background:#f7eee3}
 
   renderTabs();
   app.innerHTML = DATA.papers.map(renderPaper).join('');
+  activatePaper(currentPaperId(), false);
 
   tabs.addEventListener('click', function (event) {
     var button = event.target.closest('.tab');
@@ -1690,7 +1923,7 @@ details.answer summary:hover{background:#f7eee3}
   });
 
   window.addEventListener('hashchange', function () {
-    activatePaper(currentPaperId(), false);
+    activatePaper(currentPaperId(), true);
   });
 
   toggleAllBtn.addEventListener('click', function () {
@@ -1710,11 +1943,90 @@ details.answer summary:hover{background:#f7eee3}
     updateToggleLabel();
   }, true);
 
+  app.addEventListener('click', function (event) {
+    var option = event.target.closest('.opt');
+    if (option) {
+      var article = option.closest('.q');
+      if (!article || article.getAttribute('data-locked') === 'true') return;
+      var paper = article.closest('.paper');
+      if (paper) state.paperId = paper.getAttribute('data-paper');
+      state.indices[state.paperId] = questionsOfCurrentPaper().indexOf(article);
+      updateNav();
+      if (article.getAttribute('data-type') === 'single') {
+        markQuestion(article, [option.getAttribute('data-letter')]);
+      } else {
+        option.classList.toggle('is-selected');
+        option.setAttribute('aria-pressed', option.classList.contains('is-selected') ? 'true' : 'false');
+        var submit = article.querySelector('.submit-btn');
+        if (submit) submit.disabled = !article.querySelector('.opt.is-selected');
+      }
+      return;
+    }
+
+    var submitButton = event.target.closest('.submit-btn');
+    if (submitButton) {
+      var question = submitButton.closest('.q');
+      if (!question || question.getAttribute('data-locked') === 'true') return;
+      var selected = Array.prototype.map.call(question.querySelectorAll('.opt.is-selected'), function (button) {
+        return button.getAttribute('data-letter');
+      });
+      if (!selected.length) return;
+      var paper = question.closest('.paper');
+      if (paper) state.paperId = paper.getAttribute('data-paper');
+      state.indices[state.paperId] = questionsOfCurrentPaper().indexOf(question);
+      updateNav();
+      markQuestion(question, selected);
+    }
+  });
+
+  prevBtn.addEventListener('click', function () {
+    setCurrentIndex(currentIndex() - 1, true);
+  });
+
+  nextBtn.addEventListener('click', function () {
+    setCurrentIndex(currentIndex() + 1, true);
+  });
+
+  ['wheel', 'touchstart', 'keydown'].forEach(function (eventName) {
+    window.addEventListener(eventName, function () {
+      autoScrollUntil = 0;
+    }, { passive: true });
+  });
+
+  window.addEventListener('scroll', function () {
+    if (Date.now() < autoScrollUntil || scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(function () {
+      scrollTicking = false;
+      var questions = questionsOfCurrentPaper();
+      if (!questions.length) return;
+      var topbar = document.querySelector('.topbar');
+      var nav = document.getElementById('bottomNav');
+      var headerHeight = topbar ? topbar.getBoundingClientRect().height : 0;
+      var navHeight = nav ? nav.getBoundingClientRect().height : 0;
+      var center = headerHeight + (window.innerHeight - headerHeight - navHeight) / 2;
+      var index = 0;
+      var closest = Infinity;
+      for (var i = 0; i < questions.length; i++) {
+        var rect = questions[i].getBoundingClientRect();
+        var distance = rect.top <= center && rect.bottom >= center
+          ? 0
+          : Math.min(Math.abs(rect.top - center), Math.abs(rect.bottom - center));
+        if (distance < closest) {
+          closest = distance;
+          index = i;
+        }
+      }
+      if (state.indices[state.paperId] !== index) {
+        state.indices[state.paperId] = index;
+        updateNav();
+      }
+    });
+  }, { passive: true });
+
   printBtn.addEventListener('click', function () {
     window.print();
   });
-
-  activatePaper(currentPaperId(), false);
 })();
 </script>
 </body>

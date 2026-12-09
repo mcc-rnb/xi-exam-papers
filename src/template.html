@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238c2f2f'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fffdf8' font-family='serif'%3E%E4%B9%A0%3C/text%3E%3C/svg%3E">
 <title>习近平新时代中国特色社会主义思想概论 · 期末模拟卷</title>
-<meta name="description" content="《习近平新时代中国特色社会主义思想概论》期末模拟试卷两套，含单选、多选、简答、论述与材料分析题，参考答案可折叠。">
+<meta name="description" content="《习近平新时代中国特色社会主义思想概论》期末模拟试卷两套，含单选、多选、简答、论述与材料分析题；支持在线作答判题、底部翻题、答案折叠与打印。">
 <style>
 :root{
   --ink:#241d18;
@@ -32,6 +32,7 @@ body{
     var(--bg);
   font-family:var(--serif);
   line-height:1.78;
+  padding-bottom:calc(82px + env(safe-area-inset-bottom));
   -webkit-font-smoothing:antialiased;
 }
 button{font:inherit}
@@ -279,16 +280,67 @@ button{font:inherit}
 .opts{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:7px 24px;
-  margin:10px 0 0 2.35em;
+  gap:9px 18px;
+  margin:12px 0 0 2.35em;
 }
 .opt{
+  appearance:none;
+  -webkit-appearance:none;
   display:flex;
   align-items:flex-start;
-  gap:8px;
+  gap:10px;
+  width:100%;
+  padding:11px 13px;
+  border:1px solid #e0d2c1;
+  border-radius:9px;
+  background:#fffdf8;
+  color:var(--ink);
+  cursor:pointer;
+  text-align:left;
+  font-family:var(--serif);
   font-size:15.5px;
-  line-height:1.7;
+  line-height:1.65;
+  transition:border-color .16s ease,background .16s ease,box-shadow .16s ease,transform .12s ease;
 }
+.opt:hover{border-color:#c9ad92;background:#fdf6eb}
+.opt:active{transform:translateY(1px)}
+.opt.is-selected{border-color:var(--primary);background:var(--primary-soft);box-shadow:inset 0 0 0 1px var(--primary)}
+.opt.is-correct{border-color:#2f7d4f;background:#eaf6ee;color:#1f5d3a;box-shadow:inset 0 0 0 1px rgba(47,125,79,.35)}
+.opt.is-wrong{border-color:#b33a3a;background:#fbeaea;color:#8f2020;box-shadow:inset 0 0 0 1px rgba(179,58,58,.35)}
+.opt.is-correct .opt-label{background:#2f7d4f;border-color:#2f7d4f;color:#fff}
+.opt.is-wrong .opt-label{background:#b33a3a;border-color:#b33a3a;color:#fff}
+.opt:disabled{cursor:default;opacity:1}
+.opt-text{flex:1}
+.q[data-locked="true"] .opt{pointer-events:none}
+.q.is-current{background:linear-gradient(90deg,rgba(140,47,47,.045),rgba(140,47,47,0) 55%);box-shadow:-6px 0 0 rgba(140,47,47,.5)}
+.q-actions{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  min-height:30px;
+  margin:10px 0 0 2.35em;
+}
+.submit-btn{
+  appearance:none;
+  border:0;
+  border-radius:999px;
+  padding:8px 20px;
+  background:var(--primary);
+  color:#fff;
+  font-family:var(--sans);
+  font-size:13px;
+  line-height:1.2;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(104,33,33,.18);
+  transition:background .16s ease,opacity .16s ease;
+}
+.submit-btn:hover:not(:disabled){background:var(--primary-dark)}
+.submit-btn:disabled{background:#d8cbbc;cursor:not-allowed;box-shadow:none}
+.submit-btn[hidden]{display:none}
+.q-result{font-family:var(--sans);font-size:13px;color:var(--muted)}
+.q-result.is-ok{color:#2f7d4f;font-weight:600}
+.q-result.is-bad{color:#b33a3a;font-weight:600}
 .opt-label{
   flex:0 0 auto;
   width:22px;
@@ -386,6 +438,53 @@ details.answer summary:hover{background:#f7eee3}
   color:var(--primary-dark);
   letter-spacing:.16em;
 }
+.bottom-nav{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:60;
+  background:rgba(255,253,248,.97);
+  border-top:1px solid var(--line);
+  box-shadow:0 -8px 24px rgba(60,42,24,.08);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.bottom-nav-inner{
+  max-width:960px;
+  margin:0 auto;
+  padding:9px 20px calc(9px + env(safe-area-inset-bottom));
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.nav-btn{
+  appearance:none;
+  border:1px solid #d8c8b7;
+  border-radius:999px;
+  padding:9px 18px;
+  background:#fffaf2;
+  color:var(--primary-dark);
+  font-family:var(--sans);
+  font-size:13px;
+  line-height:1.2;
+  cursor:pointer;
+  transition:background .16s ease,border-color .16s ease,opacity .16s ease;
+  white-space:nowrap;
+}
+.nav-btn:hover:not(:disabled){background:var(--primary-soft);border-color:#c9b29e}
+.nav-btn:disabled{opacity:.38;cursor:not-allowed}
+.nav-btn.primary{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(104,33,33,.18)}
+.nav-btn.primary:hover:not(:disabled){background:var(--primary-dark)}
+.nav-progress{
+  flex:1;
+  text-align:center;
+  font-family:var(--sans);
+  font-size:12px;
+  color:var(--muted);
+  letter-spacing:.04em;
+}
+.nav-progress b{color:var(--primary-dark);font-size:16px;margin-right:2px}
 .page-foot{
   max-width:960px;
   margin:0 auto 40px;
@@ -416,19 +515,24 @@ details.answer summary:hover{background:#f7eee3}
   .section{margin-top:28px}
   .section-title h2{font-size:18px}
   .q-stem{font-size:15.5px}
-  .opts{grid-template-columns:1fr;margin-left:0;gap:5px}
-  .opt{font-size:14.5px}
+  .opts{grid-template-columns:1fr;margin-left:0;gap:8px}
+  .opt{font-size:14.5px;padding:11px 12px}
+  .q-actions{margin-left:0}
   .material,.asks,details.answer{margin-left:0}
   .material{font-size:14px;padding:12px 13px}
   .asks{font-size:14.5px}
   .answer-body{font-size:14px}
+  .bottom-nav-inner{padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:8px}
+  .nav-btn{padding:9px 12px;font-size:12.5px}
+  .nav-progress{font-size:11px}
+  .nav-progress b{font-size:15px}
   .page-foot{font-size:10.5px;padding:0 16px}
 }
 @media print{
   @page{size:A4;margin:16mm 15mm}
   html,body{background:#fff}
-  body{font-size:10.5pt;line-height:1.65}
-  .topbar,.page-foot,.no-print{display:none!important}
+  body{font-size:10.5pt;line-height:1.65;padding-bottom:0}
+  .topbar,.page-foot,.bottom-nav,.q-actions,.no-print{display:none!important}
   .paper{
     max-width:none;
     margin:0;
@@ -447,7 +551,19 @@ details.answer summary:hover{background:#f7eee3}
   .q{padding:9px 0}
   .q-stem{font-size:10.5pt}
   .opts{gap:3px 18px}
-  .opt{font-size:10pt}
+  .opt{
+    display:flex;
+    border:0!important;
+    background:transparent!important;
+    color:#000!important;
+    box-shadow:none!important;
+    padding:2px 0!important;
+    font-size:10pt;
+    pointer-events:none;
+  }
+  .opt.is-selected,.opt.is-correct,.opt.is-wrong{background:transparent!important;color:#000!important;box-shadow:none!important;border:0!important}
+  .opt-label{border:1px solid #999!important;background:transparent!important;color:#000!important}
+  .q.is-current{background:none!important;box-shadow:none!important}
   .material{background:#faf5ec!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   details.answer{display:block;border:0;background:transparent;margin-left:2.35em}
   details.answer > summary{display:none}
@@ -470,6 +586,14 @@ details.answer summary:hover{background:#f7eee3}
 
 <main id="app"></main>
 
+<div class="bottom-nav" id="bottomNav" role="navigation" aria-label="题目导航">
+  <div class="bottom-nav-inner">
+    <button class="nav-btn" id="prevBtn" type="button">← 上一题</button>
+    <div class="nav-progress"><b id="currentNo">1</b><span> / 40 题</span></div>
+    <button class="nav-btn primary" id="nextBtn" type="button">下一题 →</button>
+  </div>
+</div>
+
 <footer class="page-foot"><div>客观题选自课程题库，主观题依据课程重点编写；参考答案仅供复习参考。</div><div>覆盖范围：导论、第一至第十二章、第十七章（不含第十三至十六章）。</div></footer>
 
 <script>/*__EXAM_DATA__*/</script>
@@ -482,7 +606,14 @@ details.answer summary:hover{background:#f7eee3}
   var tabs = document.getElementById('tabs');
   var toggleAllBtn = document.getElementById('toggleAll');
   var printBtn = document.getElementById('printBtn');
+  var bottomNav = document.getElementById('bottomNav');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var currentNoEl = document.getElementById('currentNo');
   var validIds = DATA.papers.map(function (paper) { return paper.id; });
+  var state = { paperId: null, indices: {} };
+  var autoScrollUntil = 0;
+  var scrollTicking = false;
 
   function escapeHtml(value) {
     return String(value)
@@ -510,26 +641,39 @@ details.answer summary:hover{background:#f7eee3}
   }
 
   function renderQuestion(question, paperId) {
-    var html = '<article class="q" id="q-' + paperId + '-' + question.n + '">';
+    var html = '<article class="q" id="q-' + paperId + '-' + question.n +
+      '" data-n="' + question.n + '" data-type="' + question.type +
+      '" data-answer="' + escapeHtml(question.ans || '') + '">';
     html += '<div class="q-head"><span class="q-no">' + question.n + '.</span><div class="q-stem">';
 
     if (question.type === 'material') {
       html += '<p>' + escapeHtml(question.q) + '</p></div></div>';
       html += '<div class="material"><span class="material-label">材料</span>' + escapeHtml(question.material) + '</div>';
       html += '<div class="asks">';
-      question.asks.forEach(function (ask, index) {
-        html += '<p><span class="subq">（' + (index + 1) + '）</span>' + escapeHtml(ask) + '</p>';
-      });
+      if (question.asks.length === 1) {
+        html += '<p>' + escapeHtml(question.asks[0]) + '</p>';
+      } else {
+        question.asks.forEach(function (ask, index) {
+          html += '<p><span class="subq">（' + (index + 1) + '）</span>' + escapeHtml(ask) + '</p>';
+        });
+      }
       html += '</div>';
     } else {
       html += '<p>' + escapeHtml(question.q) + '</p></div></div>';
       if (question.opts && question.opts.length) {
-        html += '<div class="opts">';
+        html += '<div class="opts" role="group" aria-label="第' + question.n + '题选项">';
         question.opts.forEach(function (option, index) {
-          html += '<div class="opt"><span class="opt-label">' + letterAt(index) + '</span><span>' +
-            escapeHtml(option) + '</span></div>';
+          var letter = letterAt(index);
+          html += '<button class="opt" type="button" data-letter="' + letter + '" aria-pressed="false">' +
+            '<span class="opt-label">' + letter + '</span>' +
+            '<span class="opt-text">' + escapeHtml(option) + '</span></button>';
         });
         html += '</div>';
+        html += '<div class="q-actions">';
+        if (question.type === 'multi') {
+          html += '<button class="submit-btn" type="button" disabled>提交答案</button>';
+        }
+        html += '<span class="q-result" aria-live="polite"></span></div>';
       }
     }
 
@@ -549,7 +693,8 @@ details.answer summary:hover{background:#f7eee3}
     html += '<div class="info-line"><span>姓名：____________</span><span>学号：____________</span><span>班级：____________</span></div>';
     html += '<div class="notice"><strong>考试说明</strong><ol>';
     paper.notes.forEach(function (note) {
-      html += '<li>' + escapeHtml(note) + '</li>';
+      var screenOnly = note.indexOf('选择题点击') === 0 || note.indexOf('页面底部') === 0;
+      html += '<li' + (screenOnly ? ' class="no-print"' : '') + '>' + escapeHtml(note) + '</li>';
     });
     html += '</ol></div>';
 
@@ -576,6 +721,17 @@ details.answer summary:hover{background:#f7eee3}
     return document.querySelector('.paper:not([hidden])');
   }
 
+  function questionsOfCurrentPaper() {
+    var paper = visiblePaper();
+    return paper ? Array.prototype.slice.call(paper.querySelectorAll('.q')) : [];
+  }
+
+  function currentIndex() {
+    var total = questionsOfCurrentPaper().length;
+    if (!total) return 0;
+    return Math.max(0, Math.min(total - 1, state.indices[state.paperId] || 0));
+  }
+
   function updateToggleLabel() {
     var paper = visiblePaper();
     if (!paper) return;
@@ -584,6 +740,76 @@ details.answer summary:hover{background:#f7eee3}
       return item.open;
     });
     toggleAllBtn.textContent = allOpen ? '收起全部答案' : '展开全部答案';
+  }
+
+  function updateNav() {
+    var questions = questionsOfCurrentPaper();
+    if (!questions.length) return;
+    var index = currentIndex();
+    currentNoEl.textContent = index + 1;
+    prevBtn.disabled = index <= 0;
+    nextBtn.disabled = index >= questions.length - 1;
+    questions.forEach(function (question, i) {
+      question.classList.toggle('is-current', i === index);
+    });
+  }
+
+  function scrollToQuestion(question) {
+    var topbar = document.querySelector('.topbar');
+    var headerHeight = topbar ? topbar.getBoundingClientRect().height : 0;
+    var navHeight = bottomNav ? bottomNav.getBoundingClientRect().height : 0;
+    var available = Math.max(240, window.innerHeight - headerHeight - navHeight - 24);
+    var rect = question.getBoundingClientRect();
+    var top = window.scrollY + rect.top;
+    var target;
+    if (rect.height <= available) {
+      target = top - headerHeight - Math.max(12, (available - rect.height) / 2);
+    } else {
+      target = top - headerHeight - 14;
+    }
+    autoScrollUntil = Date.now() + 1200;
+    window.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
+  }
+
+  function setCurrentIndex(index, shouldScroll) {
+    var questions = questionsOfCurrentPaper();
+    if (!questions.length) return;
+    index = Math.max(0, Math.min(questions.length - 1, index));
+    state.indices[state.paperId] = index;
+    updateNav();
+    if (shouldScroll) scrollToQuestion(questions[index]);
+  }
+
+  function markQuestion(article, selected) {
+    var correct = (article.getAttribute('data-answer') || '').split('').filter(Boolean);
+    var isCorrect = correct.length === selected.length && correct.every(function (letter) {
+      return selected.indexOf(letter) !== -1;
+    });
+    article.querySelectorAll('.opt').forEach(function (button) {
+      var letter = button.getAttribute('data-letter');
+      button.classList.remove('is-selected');
+      if (correct.indexOf(letter) !== -1) {
+        button.classList.add('is-correct');
+      } else if (selected.indexOf(letter) !== -1) {
+        button.classList.add('is-wrong');
+      }
+      button.disabled = true;
+      button.setAttribute('aria-pressed', selected.indexOf(letter) !== -1 ? 'true' : 'false');
+    });
+    article.setAttribute('data-locked', 'true');
+    var result = article.querySelector('.q-result');
+    if (result) {
+      result.textContent = isCorrect ? '回答正确' : '回答错误，正确答案：' + correct.join('');
+      result.className = 'q-result ' + (isCorrect ? 'is-ok' : 'is-bad');
+    }
+    var submit = article.querySelector('.submit-btn');
+    if (submit) {
+      submit.disabled = true;
+      submit.hidden = true;
+    }
+    var details = article.querySelector('details.answer');
+    if (details) details.open = true;
+    updateToggleLabel();
   }
 
   function activatePaper(id, shouldScroll) {
@@ -599,9 +825,13 @@ details.answer summary:hover{background:#f7eee3}
     if (window.location.hash !== '#' + id) {
       history.replaceState(null, '', '#' + id);
     }
+    state.paperId = id;
+    state.indices[id] = 0;
     updateToggleLabel();
+    updateNav();
     if (shouldScroll) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      autoScrollUntil = Date.now() + 1200;
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
   }
 
@@ -615,6 +845,7 @@ details.answer summary:hover{background:#f7eee3}
 
   renderTabs();
   app.innerHTML = DATA.papers.map(renderPaper).join('');
+  activatePaper(currentPaperId(), false);
 
   tabs.addEventListener('click', function (event) {
     var button = event.target.closest('.tab');
@@ -623,7 +854,7 @@ details.answer summary:hover{background:#f7eee3}
   });
 
   window.addEventListener('hashchange', function () {
-    activatePaper(currentPaperId(), false);
+    activatePaper(currentPaperId(), true);
   });
 
   toggleAllBtn.addEventListener('click', function () {
@@ -643,11 +874,90 @@ details.answer summary:hover{background:#f7eee3}
     updateToggleLabel();
   }, true);
 
+  app.addEventListener('click', function (event) {
+    var option = event.target.closest('.opt');
+    if (option) {
+      var article = option.closest('.q');
+      if (!article || article.getAttribute('data-locked') === 'true') return;
+      var paper = article.closest('.paper');
+      if (paper) state.paperId = paper.getAttribute('data-paper');
+      state.indices[state.paperId] = questionsOfCurrentPaper().indexOf(article);
+      updateNav();
+      if (article.getAttribute('data-type') === 'single') {
+        markQuestion(article, [option.getAttribute('data-letter')]);
+      } else {
+        option.classList.toggle('is-selected');
+        option.setAttribute('aria-pressed', option.classList.contains('is-selected') ? 'true' : 'false');
+        var submit = article.querySelector('.submit-btn');
+        if (submit) submit.disabled = !article.querySelector('.opt.is-selected');
+      }
+      return;
+    }
+
+    var submitButton = event.target.closest('.submit-btn');
+    if (submitButton) {
+      var question = submitButton.closest('.q');
+      if (!question || question.getAttribute('data-locked') === 'true') return;
+      var selected = Array.prototype.map.call(question.querySelectorAll('.opt.is-selected'), function (button) {
+        return button.getAttribute('data-letter');
+      });
+      if (!selected.length) return;
+      var paper = question.closest('.paper');
+      if (paper) state.paperId = paper.getAttribute('data-paper');
+      state.indices[state.paperId] = questionsOfCurrentPaper().indexOf(question);
+      updateNav();
+      markQuestion(question, selected);
+    }
+  });
+
+  prevBtn.addEventListener('click', function () {
+    setCurrentIndex(currentIndex() - 1, true);
+  });
+
+  nextBtn.addEventListener('click', function () {
+    setCurrentIndex(currentIndex() + 1, true);
+  });
+
+  ['wheel', 'touchstart', 'keydown'].forEach(function (eventName) {
+    window.addEventListener(eventName, function () {
+      autoScrollUntil = 0;
+    }, { passive: true });
+  });
+
+  window.addEventListener('scroll', function () {
+    if (Date.now() < autoScrollUntil || scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(function () {
+      scrollTicking = false;
+      var questions = questionsOfCurrentPaper();
+      if (!questions.length) return;
+      var topbar = document.querySelector('.topbar');
+      var nav = document.getElementById('bottomNav');
+      var headerHeight = topbar ? topbar.getBoundingClientRect().height : 0;
+      var navHeight = nav ? nav.getBoundingClientRect().height : 0;
+      var center = headerHeight + (window.innerHeight - headerHeight - navHeight) / 2;
+      var index = 0;
+      var closest = Infinity;
+      for (var i = 0; i < questions.length; i++) {
+        var rect = questions[i].getBoundingClientRect();
+        var distance = rect.top <= center && rect.bottom >= center
+          ? 0
+          : Math.min(Math.abs(rect.top - center), Math.abs(rect.bottom - center));
+        if (distance < closest) {
+          closest = distance;
+          index = i;
+        }
+      }
+      if (state.indices[state.paperId] !== index) {
+        state.indices[state.paperId] = index;
+        updateNav();
+      }
+    });
+  }, { passive: true });
+
   printBtn.addEventListener('click', function () {
     window.print();
   });
-
-  activatePaper(currentPaperId(), false);
 })();
 </script>
 </body>
