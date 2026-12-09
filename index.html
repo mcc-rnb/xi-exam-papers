@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>习近平新时代中国特色社会主义思想概论 · 期末模拟卷</title>
+<meta name="description" content="《习近平新时代中国特色社会主义思想概论》期末模拟试卷两套，含单选、多选、简答、论述与材料分析题，参考答案可折叠。">
+<style>
+:root{
+  --ink:#241d18;
+  --muted:#75695e;
+  --paper:#fffdf8;
+  --bg:#eee7dc;
+  --primary:#8c2f2f;
+  --primary-dark:#682121;
+  --primary-soft:#f3e5e1;
+  --line:#ded1c1;
+  --line-soft:#ece2d5;
+  --gold:#ad8549;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(173,133,73,.08), transparent 28rem),
+    radial-gradient(circle at 88% 18%, rgba(140,47,47,.06), transparent 30rem),
+    var(--bg);
+  font-family:var(--serif);
+  line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit}
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(248,244,237,.94);
+  border-bottom:1px solid rgba(120,95,70,.18);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.topbar-inner{
+  max-width:1080px;
+  margin:0 auto;
+  padding:10px 22px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  color:var(--primary-dark);
+  font-weight:700;
+  font-size:18px;
+  letter-spacing:.04em;
+  white-space:nowrap;
+}
+.brand small{
+  color:var(--muted);
+  font-family:var(--sans);
+  font-size:11px;
+  font-weight:400;
+  letter-spacing:.06em;
+}
+.tabs{
+  display:flex;
+  gap:3px;
+  padding:4px;
+  background:#e5dacb;
+  border-radius:999px;
+}
+.tab{
+  appearance:none;
+  border:0;
+  background:transparent;
+  color:#5f5348;
+  padding:7px 16px;
+  border-radius:999px;
+  cursor:pointer;
+  display:flex;
+  align-items:baseline;
+  gap:7px;
+  transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+  font-family:var(--sans);
+  font-size:14px;
+  white-space:nowrap;
+}
+.tab b{font-weight:600}
+.tab span{font-size:10px;opacity:.66;letter-spacing:.08em}
+.tab:hover{background:rgba(255,255,255,.55)}
+.tab.active{
+  background:var(--primary);
+  color:#fff;
+  box-shadow:0 4px 12px rgba(104,33,33,.22);
+}
+.tools{
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.btn{
+  appearance:none;
+  border:1px solid transparent;
+  border-radius:8px;
+  padding:8px 14px;
+  cursor:pointer;
+  font-family:var(--sans);
+  font-size:13px;
+  line-height:1.2;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .12s ease;
+  white-space:nowrap;
+}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{
+  color:var(--primary-dark);
+  border-color:#d8c8b7;
+  background:#fffaf2;
+}
+.btn.ghost:hover{background:var(--primary-soft);border-color:#c9b29e}
+.btn.solid{
+  color:#fff;
+  background:var(--primary);
+  border-color:var(--primary);
+  box-shadow:0 4px 12px rgba(104,33,33,.18);
+}
+.btn.solid:hover{background:var(--primary-dark)}
+.paper{
+  position:relative;
+  max-width:960px;
+  margin:30px auto 44px;
+  padding:48px 56px 58px;
+  background:var(--paper);
+  border:1px solid #e6d9c9;
+  box-shadow:0 20px 55px rgba(60,42,24,.11),0 2px 7px rgba(60,42,24,.05);
+}
+.paper::before{
+  content:"";
+  position:absolute;
+  inset:11px;
+  border:1px solid rgba(140,47,47,.13);
+  pointer-events:none;
+}
+.paper::after{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:4px;
+  background:linear-gradient(90deg,var(--primary-dark),var(--primary) 42%,var(--gold) 70%,var(--primary));
+  opacity:.86;
+}
+.paper-head{
+  text-align:center;
+  padding:4px 0 22px;
+  border-bottom:2px solid var(--primary);
+}
+.eyebrow{
+  color:var(--gold);
+  font-family:var(--sans);
+  font-size:11px;
+  letter-spacing:.34em;
+  margin-bottom:10px;
+}
+.paper-head h1{
+  margin:0;
+  color:var(--primary-dark);
+  font-size:29px;
+  line-height:1.45;
+  letter-spacing:.02em;
+  font-weight:700;
+}
+.subtitle{
+  margin-top:8px;
+  color:var(--muted);
+  font-size:14px;
+  letter-spacing:.06em;
+}
+.meta-row{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px 26px;
+  margin-top:12px;
+  color:#4c4035;
+  font-family:var(--sans);
+  font-size:13px;
+}
+.meta-row span{position:relative}
+.meta-row span + span::before{
+  content:"·";
+  position:absolute;
+  left:-15px;
+  color:#b7a38d;
+}
+.info-line{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 28px;
+  margin:20px 0 4px;
+  color:#4e4238;
+  font-size:14px;
+}
+.notice{
+  margin:18px 0 8px;
+  padding:14px 18px 13px;
+  background:#faf5ec;
+  border-left:3px solid var(--gold);
+  color:#5b4e42;
+  font-size:13.5px;
+}
+.notice strong{
+  display:block;
+  color:var(--primary-dark);
+  font-size:13px;
+  letter-spacing:.12em;
+  margin-bottom:4px;
+}
+.notice ol{
+  margin:0;
+  padding-left:1.35em;
+}
+.notice li{margin:2px 0}
+.section{margin-top:36px}
+.section-title{
+  display:flex;
+  align-items:baseline;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:6px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--line);
+}
+.section-title h2{
+  margin:0;
+  color:var(--primary-dark);
+  font-size:20px;
+  letter-spacing:.03em;
+}
+.section-title span{
+  color:var(--muted);
+  font-family:var(--sans);
+  font-size:12px;
+}
+.q{
+  padding:18px 0 16px;
+  border-bottom:1px dashed var(--line-soft);
+  break-inside:avoid;
+  page-break-inside:avoid;
+}
+.q:last-child{border-bottom:0}
+.q-head{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+}
+.q-no{
+  flex:0 0 auto;
+  min-width:2.25em;
+  color:var(--primary);
+  font-family:var(--sans);
+  font-weight:700;
+  font-size:15px;
+  line-height:1.9;
+}
+.q-stem{
+  flex:1;
+  font-size:16.5px;
+  line-height:1.85;
+}
+.q-stem p{margin:0}
+.opts{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px 24px;
+  margin:10px 0 0 2.35em;
+}
+.opt{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  font-size:15.5px;
+  line-height:1.7;
+}
+.opt-label{
+  flex:0 0 auto;
+  width:22px;
+  height:22px;
+  margin-top:2px;
+  border:1px solid #d7c5b2;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--primary);
+  font-family:var(--sans);
+  font-size:11px;
+  font-weight:600;
+  background:#fffaf3;
+}
+.material{
+  position:relative;
+  margin:12px 0 0 2.35em;
+  padding:15px 17px 14px;
+  background:#f8f2e8;
+  border:1px solid #e5d6c3;
+  color:#41372e;
+  font-size:15px;
+  line-height:1.85;
+}
+.material-label{
+  display:inline-block;
+  margin-right:8px;
+  padding:1px 7px;
+  color:#fff;
+  background:var(--gold);
+  font-family:var(--sans);
+  font-size:11px;
+  letter-spacing:.08em;
+  vertical-align:1px;
+}
+.asks{
+  margin:10px 0 0 2.35em;
+  font-size:15.5px;
+}
+.asks p{margin:3px 0}
+.subq{
+  color:var(--primary-dark);
+  font-weight:700;
+}
+details.answer{
+  margin:12px 0 0 2.35em;
+  border:1px solid #e3d4c2;
+  border-radius:7px;
+  background:#fcf8f1;
+  overflow:hidden;
+}
+details.answer summary{
+  list-style:none;
+  cursor:pointer;
+  padding:8px 12px;
+  color:var(--primary);
+  font-family:var(--sans);
+  font-size:12.5px;
+  letter-spacing:.04em;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  user-select:none;
+  transition:background .16s ease;
+}
+details.answer summary::-webkit-details-marker{display:none}
+details.answer summary::before{
+  content:"▸";
+  font-size:11px;
+  transition:transform .18s ease;
+}
+details.answer[open] summary::before{transform:rotate(90deg)}
+details.answer summary:hover{background:#f7eee3}
+.answer-body{
+  padding:0 14px 12px;
+  border-top:1px dashed #e3d4c2;
+  color:#3e342b;
+  font-size:15px;
+  line-height:1.82;
+}
+.answer-body p{margin:8px 0 0}
+.ans-key{
+  display:inline-block;
+  margin-right:8px;
+  color:var(--primary);
+  font-family:var(--sans);
+  font-weight:700;
+  letter-spacing:.08em;
+}
+.ans-letters{
+  font-family:var(--sans);
+  font-weight:700;
+  color:var(--primary-dark);
+  letter-spacing:.16em;
+}
+.page-foot{
+  max-width:960px;
+  margin:0 auto 40px;
+  padding:0 8px;
+  color:#7c6d5f;
+  font-family:var(--sans);
+  font-size:11.5px;
+  text-align:center;
+  letter-spacing:.03em;
+}
+.paper[hidden]{display:none}
+@media (max-width:760px){
+  .topbar-inner{padding:8px 12px;gap:8px}
+  .brand{font-size:16px}
+  .brand small{display:none}
+  .tabs{order:3;width:100%;margin-top:2px}
+  .tab{flex:1;justify-content:center;padding:7px 8px}
+  .tools{margin-left:auto}
+  .btn{padding:7px 10px;font-size:12px}
+  .paper{margin:12px 10px 30px;padding:28px 18px 38px}
+  .paper::before{inset:7px}
+  .paper-head h1{font-size:21px;line-height:1.5}
+  .subtitle{font-size:12.5px}
+  .meta-row{gap:7px 18px;font-size:12px}
+  .meta-row span + span::before{left:-11px}
+  .info-line{gap:6px 14px;font-size:12.5px}
+  .notice{padding:12px 13px;font-size:12.5px}
+  .section{margin-top:28px}
+  .section-title h2{font-size:18px}
+  .q-stem{font-size:15.5px}
+  .opts{grid-template-columns:1fr;margin-left:0;gap:5px}
+  .opt{font-size:14.5px}
+  .material,.asks,details.answer{margin-left:0}
+  .material{font-size:14px;padding:12px 13px}
+  .asks{font-size:14.5px}
+  .answer-body{font-size:14px}
+  .page-foot{font-size:10.5px;padding:0 16px}
+}
+@media print{
+  @page{size:A4;margin:16mm 15mm}
+  html,body{background:#fff}
+  body{font-size:10.5pt;line-height:1.65}
+  .topbar,.page-foot,.no-print{display:none!important}
+  .paper{
+    max-width:none;
+    margin:0;
+    padding:0;
+    border:0;
+    box-shadow:none;
+  }
+  .paper::before,.paper::after{display:none}
+  .paper-head{padding-top:0}
+  .paper-head h1{font-size:20pt}
+  .eyebrow{font-size:8pt}
+  .subtitle,.meta-row,.info-line,.notice{font-size:9.5pt}
+  .notice{background:#faf5ec!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .section{margin-top:18px}
+  .section-title h2{font-size:13pt}
+  .q{padding:9px 0}
+  .q-stem{font-size:10.5pt}
+  .opts{gap:3px 18px}
+  .opt{font-size:10pt}
+  .material{background:#faf5ec!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  details.answer{display:block;border:0;background:transparent;margin-left:2.35em}
+  details.answer > summary{display:none}
+  details.answer:not([open]){display:none}
+  details.answer[open] .answer-body{border:0;padding:4px 0 0;font-size:10pt}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">习概期末模拟卷<small>两套 · 每套40题 · 满分100</small></div>
+    <nav class="tabs" id="tabs" aria-label="试卷切换"></nav>
+    <div class="tools">
+      <button class="btn ghost" id="toggleAll" type="button">展开全部答案</button>
+      <button class="btn solid" id="printBtn" type="button" title="按当前答案展开状态打印">打印试卷</button>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="page-foot">客观题选自课程题库，主观题依据课程重点编写；参考答案仅供复习参考。</footer>
+
+<script>window.EXAM_DATA = {
+  "title": "习近平新时代中国特色社会主义思想概论 · 期末模拟卷",
+  "papers": [
+    {
+      "id": "A",
+      "label": "试卷一",
+      "short": "A卷",
+      "title": "《习近平新时代中国特色社会主义思想概论》期末模拟试卷（一）",
+      "subtitle": "期末模拟 · 闭卷",
+      "notes": [
+        "本卷共40题，满分100分，考试时间120分钟。",
+        "单项选择题每小题只有一个正确选项；多项选择题每小题有两个或两个以上正确选项，多选、错选、漏选均不得分。",
+        "简答题、论述题和材料分析题按要点给分，考生只要言之有理、符合题意，可酌情给分。",
+        "答案默认折叠，点击题目下方“参考答案”查看；点击顶部“展开全部答案”可一次展开本卷答案。"
+      ],
+      "sections": [
+        {
+          "key": "single",
+          "title": "一、单项选择题",
+          "meta": "20小题，每小题1分，共20分",
+          "questions": [
+            {
+              "type": "single",
+              "q": "党的二十大提出的（ ），是习近平新时代中国特色社会主义思想的世界观、方法论和贯穿其中的立场观点方法的重要体现。",
+              "opts": [
+                "“四个意识”",
+                "“四个自信”",
+                "“两个确立”",
+                "“六个必须坚持”"
+              ],
+              "ans": "D",
+              "n": 1
+            },
+            {
+              "type": "single",
+              "q": "坚定中国特色社会主义道路自信、理论自信、制度自信，说到底是要坚定（ ）。",
+              "opts": [
+                "政治自信",
+                "历史自信",
+                "战略自信",
+                "文化自信"
+              ],
+              "ans": "D",
+              "n": 2
+            },
+            {
+              "type": "single",
+              "q": "（ ）是国家的生命线、人民的幸福线。",
+              "opts": [
+                "党的基本路线",
+                "党的基本理论",
+                "党的基本方略",
+                "党的基本政策"
+              ],
+              "ans": "A",
+              "n": 3
+            },
+            {
+              "type": "single",
+              "q": "（ ），是近代以来中国人民的共同梦想，是中国共产党矢志不渝的奋斗目标。",
+              "opts": [
+                "社会主义现代化建设",
+                "中国特色社会主义",
+                "国家富强民族振兴",
+                "实现中华民族伟大复兴"
+              ],
+              "ans": "D",
+              "n": 4
+            },
+            {
+              "type": "single",
+              "q": "党的二十大进一步明确了全面建成社会主义现代化强国的战略安排，把基本实现社会主义现代化的时间提前了（ ）年。",
+              "opts": [
+                "10年",
+                "15年",
+                "20年",
+                "25年"
+              ],
+              "ans": "B",
+              "n": 5
+            },
+            {
+              "type": "single",
+              "q": "（ ）是党的领导的最高原则，是党保持团结统一和强大战斗力的关键所在。",
+              "opts": [
+                "民主集中制",
+                "党中央集中统一领导",
+                "群众路线",
+                "实事求是"
+              ],
+              "ans": "B",
+              "n": 6
+            },
+            {
+              "type": "single",
+              "q": "（ ）始终是党的生命线和根本工作路线，是我们党永葆青春活力和战斗力的重要传家宝。",
+              "opts": [
+                "群众路线",
+                "经济路线",
+                "人民立场",
+                "政治立场"
+              ],
+              "ans": "A",
+              "n": 7
+            },
+            {
+              "type": "single",
+              "q": "（ ）是新时代坚持和发展中国特色社会主义的根本动力。",
+              "opts": [
+                "解放思想实事求是",
+                "全面深化改革开放",
+                "发展社会主义市场经济",
+                "坚持党的全面领导"
+              ],
+              "ans": "B",
+              "n": 8
+            },
+            {
+              "type": "single",
+              "q": "习近平指出，新时代抓发展必须更加突出发展理念，必须坚定不移贯彻的新发展理念是（ ）。",
+              "opts": [
+                "创新、稳定、绿色、开放、共享",
+                "稳定、协调、绿色、开放、共享",
+                "创新、协调、绿色、开放、共享",
+                "创新、协调、稳定、开放、共享"
+              ],
+              "ans": "C",
+              "n": 9
+            },
+            {
+              "type": "single",
+              "q": "根据我国发展阶段、发展环境、发展条件的变化，必须构建的新发展格局是（ ）。",
+              "opts": [
+                "以国内大循环为主体、国内国际双循环相互促进",
+                "以国际大循环为主体、国内国际双循环相互促进",
+                "以国内大循环为主体",
+                "以国际大循环为主体"
+              ],
+              "ans": "A",
+              "n": 10
+            },
+            {
+              "type": "single",
+              "q": "必须坚持（ ）是第一生产力。",
+              "opts": [
+                "人才",
+                "资源",
+                "科技",
+                "环境"
+              ],
+              "ans": "C",
+              "n": 11
+            },
+            {
+              "type": "single",
+              "q": "必须坚持教育优先发展，把（ ）作为教育的根本任务，办好人民满意的教育。",
+              "opts": [
+                "立德树人",
+                "社会实践",
+                "创新拔尖",
+                "专业技术"
+              ],
+              "ans": "A",
+              "n": 12
+            },
+            {
+              "type": "single",
+              "q": "（ ）是社会主义的生命，没有民主就没有社会主义。",
+              "opts": [
+                "人民民主",
+                "人民当家作主",
+                "以人民为中心",
+                "坚持人民的主体地位"
+              ],
+              "ans": "A",
+              "n": 13
+            },
+            {
+              "type": "single",
+              "q": "（ ）是坚持党的领导、人民当家作主、依法治国有机统一的根本政治制度安排。",
+              "opts": [
+                "中国共产党领导的多党合作和政治协商制度",
+                "民族区域自治制度",
+                "基层群众自治制度",
+                "人民代表大会制度"
+              ],
+              "ans": "D",
+              "n": 14
+            },
+            {
+              "type": "single",
+              "q": "全面依法治国的总目标是（ ）。",
+              "opts": [
+                "建设中国特色社会主义法治体系",
+                "建设中国特色社会主义法治体系，建设社会主义法治国家",
+                "建设社会主义法治国家",
+                "有法可依、有法必依、违法必究、执法必严"
+              ],
+              "ans": "B",
+              "n": 15
+            },
+            {
+              "type": "single",
+              "q": "（ ）是国家的根本法，是治国安邦的总章程，是党和人民意志的集中体现，是国家各种制度和法律法规的总依据。",
+              "opts": [
+                "法律总纲",
+                "民法典",
+                "宪法",
+                "诉讼法"
+              ],
+              "ans": "C",
+              "n": 16
+            },
+            {
+              "type": "single",
+              "q": "（ ）工作是为国家立心、为民族立魂的工作。",
+              "opts": [
+                "思想政治",
+                "核心价值观培育",
+                "传统文化教育",
+                "意识形态"
+              ],
+              "ans": "D",
+              "n": 17
+            },
+            {
+              "type": "single",
+              "q": "（ ）是坚持立党为公、执政为民的本质要求。",
+              "opts": [
+                "中华民族伟大复兴",
+                "增进民生福祉",
+                "共同富裕",
+                "民生"
+              ],
+              "ans": "B",
+              "n": 18
+            },
+            {
+              "type": "single",
+              "q": "党的（ ）以来，我国全面加强生态文明建设，决心之大、力度之大、成效之大前所未有。",
+              "opts": [
+                "十一届三中全会",
+                "十八大",
+                "二十大",
+                "十三大"
+              ],
+              "ans": "B",
+              "n": 19
+            },
+            {
+              "type": "single",
+              "q": "新时代党的建设的鲜明主题是（ ）。",
+              "opts": [
+                "党的自我革命",
+                "全面从严治党",
+                "以政治建设统领党的建设",
+                "深入推进新时代党的建设新的伟大工程"
+              ],
+              "ans": "B",
+              "n": 20
+            }
+          ]
+        },
+        {
+          "key": "multi",
+          "title": "二、多项选择题",
+          "meta": "10小题，每小题2分，共20分",
+          "questions": [
+            {
+              "type": "multi",
+              "q": "党的十九届六中全会指出，党确立（ ），反映了全党全军全国各族人民共同心愿。“两个确立”，是党在新时代取得的重大政治成果，对新时代党和国家事业发展、对推进中华民族伟大复兴历史进程具有决定性意义。",
+              "opts": [
+                "习近平同志党中央的核心、全党的核心地位",
+                "习近平新时代中国特色社会主义思想的指导地位",
+                "必须增强“四个意识”",
+                "必须坚定“四个自信”"
+              ],
+              "ans": "AB",
+              "n": 21
+            },
+            {
+              "type": "multi",
+              "q": "推进中国式现代化需要牢牢把握的重大原则是（ ）。",
+              "opts": [
+                "坚持和加强党的全面领导",
+                "坚持中国特色社会主义道路",
+                "坚持以人民为中心的发展思想",
+                "坚持深化改革开放",
+                "坚持发扬斗争精神"
+              ],
+              "ans": "ABCDE",
+              "n": 22
+            },
+            {
+              "type": "multi",
+              "q": "坚持和完善党的领导，是（ ）。",
+              "opts": [
+                "党和国家的根本所在、命脉所在",
+                "全国各族人民的利益所在、幸福所在",
+                "中国特色社会主义最本质的特征",
+                "中国特色社会主义制度的最大优势"
+              ],
+              "ans": "ABCD",
+              "n": 23
+            },
+            {
+              "type": "multi",
+              "q": "全面深化改革的总目标是（ ）。",
+              "opts": [
+                "实现两个百年目标",
+                "实现中国梦",
+                "完善和发展中国特色社会主义制度",
+                "推进国家治理体系和治理能力现代化"
+              ],
+              "ans": "CD",
+              "n": 24
+            },
+            {
+              "type": "multi",
+              "q": "高质量发展（ ）。",
+              "opts": [
+                "是能够很好满足人民日益增长的美好生活需要的发展",
+                "是体现新发展理念的发展",
+                "是共享成为根本目的的发展",
+                "是从“有没有”转向“好不好”的发展"
+              ],
+              "ans": "ABCD",
+              "n": 25
+            },
+            {
+              "type": "multi",
+              "q": "全过程人民民主是（ ）的民主，是最广泛、最真实、最管用的社会主义民主。",
+              "opts": [
+                "全方面",
+                "全链条",
+                "全方位",
+                "全覆盖"
+              ],
+              "ans": "BCD",
+              "n": 26
+            },
+            {
+              "type": "multi",
+              "q": "中国特色社会主义法治道路的核心要义是（ ）。",
+              "opts": [
+                "坚持党的领导",
+                "坚持中国特色社会主义制度",
+                "贯彻中国特色社会主义法治理论",
+                "坚持社会主义根本制度"
+              ],
+              "ans": "ABC",
+              "n": 27
+            },
+            {
+              "type": "multi",
+              "q": "文化繁荣兴盛是实现中华民族伟大复兴的必然要求体现在（ ）。",
+              "opts": [
+                "文化繁荣兴盛是实现中华民族伟大复兴的精神支撑",
+                "文化繁荣兴盛是建设社会主义现代化强国的应有之义",
+                "文化繁荣兴盛是满足人民日益增长的美好生活需要的内在要求",
+                "文化繁荣兴盛是在世界文化激荡中站稳脚跟的前提基础"
+              ],
+              "ans": "ABCD",
+              "n": 28
+            },
+            {
+              "type": "multi",
+              "q": "（ ），是保障和改善民生的工作思路。",
+              "opts": [
+                "坚守底线",
+                "突出重点",
+                "完善制度",
+                "引导预期"
+              ],
+              "ans": "ABCD",
+              "n": 29
+            },
+            {
+              "type": "multi",
+              "q": "党的领导是中国特色社会主义制度的最大优势，是党和国家各项事业发展的根本政治保证。全面从严治党，（ ）。",
+              "opts": [
+                "核心是加强党的领导",
+                "基础在全面",
+                "关键在严",
+                "要害在治"
+              ],
+              "ans": "ABCD",
+              "n": 30
+            }
+          ]
+        },
+        {
+          "key": "short",
+          "title": "三、简答题",
+          "meta": "6小题，每小题5分，共30分",
+          "questions": [
+            {
+              "q": "如何理解习近平新时代中国特色社会主义思想的历史地位？",
+              "answer": [
+                "① 从理论地位看，习近平新时代中国特色社会主义思想是当代中国马克思主义、二十一世纪马克思主义，是中华文化和中国精神的时代精华，实现了马克思主义中国化时代化新的飞跃。",
+                "② 从实践地位看，它是新时代党和国家事业发展的根本遵循，是全党全国各族人民为实现中华民族伟大复兴而奋斗的行动指南。",
+                "③ 从理论来源看，它是马克思主义基本原理同中国具体实际相结合、同中华优秀传统文化相结合的重大成果，是坚持“两个结合”的光辉典范。",
+                "④ 从理论品格看，它是开放发展的科学体系，必将随着新时代伟大实践的发展而不断丰富发展。"
+              ],
+              "type": "short",
+              "n": 31
+            },
+            {
+              "q": "中国式现代化的中国特色和本质要求是什么？",
+              "answer": [
+                "① 中国特色：人口规模巨大的现代化，全体人民共同富裕的现代化，物质文明和精神文明相协调的现代化，人与自然和谐共生的现代化，走和平发展道路的现代化。",
+                "② 本质要求：坚持中国共产党领导，坚持中国特色社会主义，实现高质量发展，发展全过程人民民主，丰富人民精神世界，实现全体人民共同富裕，促进人与自然和谐共生，推动构建人类命运共同体，创造人类文明新形态。",
+                "③ 中国特色、本质要求和重大原则统一于中国式现代化的伟大实践，必须整体把握、全面贯彻。"
+              ],
+              "type": "short",
+              "n": 32
+            },
+            {
+              "q": "新发展理念的内涵是什么？五大发展理念之间是什么关系？",
+              "answer": [
+                "① 新发展理念就是创新、协调、绿色、开放、共享的发展理念。",
+                "② 创新是引领发展的第一动力，协调是持续健康发展的内在要求，绿色是永续发展的必要条件，开放是国家繁荣发展的必由之路，共享是中国特色社会主义的本质要求。",
+                "③ 五大发展理念相互贯通、相互促进，是具有内在联系的集合体，不能顾此失彼，也不能相互替代。",
+                "④ 必须完整、准确、全面贯彻新发展理念，把新发展理念贯穿经济社会发展全过程和各领域，以新发展理念引领高质量发展。"
+              ],
+              "type": "short",
+              "n": 33
+            },
+            {
+              "q": "全面依法治国的总目标和基本格局是什么？",
+              "answer": [
+                "① 总目标是建设中国特色社会主义法治体系、建设社会主义法治国家。",
+                "② 中国特色社会主义法治体系包括完备的法律规范体系、高效的法治实施体系、严密的法治监督体系、有力的法治保障体系、完善的党内法规体系。",
+                "③ 坚持依法治国、依法执政、依法行政共同推进，坚持法治国家、法治政府、法治社会一体建设。",
+                "④ 坚持科学立法、严格执法、公正司法、全民守法，全面推进国家各方面工作法治化。",
+                "⑤ 坚持党的领导、人民当家作主、依法治国有机统一，党的领导是社会主义法治最根本的保证。"
+              ],
+              "type": "short",
+              "n": 34
+            },
+            {
+              "q": "为什么要坚定文化自信？如何建设社会主义文化强国？",
+              "answer": [
+                "① 文化自信是一个国家、一个民族发展中更基本、更深沉、更持久的力量，事关国运兴衰、事关文化安全、事关民族精神独立性。",
+                "② 中华优秀传统文化是中华民族的根和魂，是中国特色社会主义植根的文化沃土；坚定文化自信，才能坚持走自己的路。",
+                "③ 坚持马克思主义在意识形态领域指导地位的根本制度，牢牢掌握意识形态工作领导权。",
+                "④ 培育和践行社会主义核心价值观，推动中华优秀传统文化创造性转化、创新性发展。",
+                "⑤ 繁荣发展文化事业和文化产业，坚持以人民为中心的创作导向，提高国家文化软实力，建设社会主义文化强国。"
+              ],
+              "type": "short",
+              "n": 35
+            },
+            {
+              "q": "新时代党的建设总要求是什么？为什么必须把党的政治建设摆在首位？",
+              "answer": [
+                "① 新时代党的建设总要求是：坚持和加强党的全面领导，坚持党要管党、全面从严治党，以加强党的长期执政能力建设、先进性和纯洁性建设为主线，以党的政治建设为统领，以坚定理想信念宗旨为根基，以调动全党积极性、主动性、创造性为着力点，全面推进党的政治建设、思想建设、组织建设、作风建设、纪律建设，把制度建设贯穿其中，深入推进反腐败斗争，不断提高党的建设质量，把党建设成为始终走在时代前列、人民衷心拥护、勇于自我革命、经得起各种风浪考验、朝气蓬勃的马克思主义执政党。",
+                "② 党的政治建设是党的根本性建设，决定党的建设方向和效果。",
+                "③ 保证全党服从中央、坚持党中央权威和集中统一领导，是党的政治建设的首要任务。",
+                "④ 严明政治纪律和政治规矩，在政治立场、政治方向、政治原则、政治道路上同党中央保持高度一致，才能营造风清气正的良好政治生态。"
+              ],
+              "type": "short",
+              "n": 36
+            }
+          ]
+        },
+        {
+          "key": "essay",
+          "title": "四、论述题",
+          "meta": "2小题，每小题10分，共20分",
+          "questions": [
+            {
+              "q": "结合中国式现代化的理论与实践，论述为什么党的领导是中国式现代化的根本保证。",
+              "answer": [
+                "① 党的领导决定中国式现代化的根本性质。中国式现代化是中国共产党领导的社会主义现代化，党的领导直接关系中国式现代化的根本方向、前途命运、最终成败。",
+                "② 党的领导确保中国式现代化锚定奋斗目标行稳致远。党总揽全局、协调各方，能够制定长远战略和阶段性目标，一张蓝图绘到底，避免现代化进程因政党更替、利益集团掣肘而中断。",
+                "③ 党的领导激发建设中国式现代化的强劲动力。党坚持以人民为中心，依靠人民推进改革开放，能够调动各方面积极性主动性创造性，不断解放和发展社会生产力。",
+                "④ 党的领导凝聚建设中国式现代化的磅礴力量。党能够团结一切可以团结的力量，形成全党全国各族人民团结奋斗的强大合力，集中力量办大事。",
+                "⑤ 新征程上必须坚持和加强党的全面领导，坚决维护党中央权威和集中统一领导，把党的领导落实到党和国家事业各领域各方面各环节。"
+              ],
+              "type": "essay",
+              "n": 37
+            },
+            {
+              "q": "结合“两个结合”，论述习近平新时代中国特色社会主义思想是如何实现马克思主义中国化时代化新的飞跃的。",
+              "answer": [
+                "① “两个结合”，就是坚持把马克思主义基本原理同中国具体实际相结合、同中华优秀传统文化相结合。",
+                "② 第一个结合立足中国国情和时代要求，回答中国之问、世界之问、人民之问、时代之问，用马克思主义之“矢”射新时代中国之“的”，解决改革发展稳定中的实际问题。",
+                "③ 第二个结合把马克思主义思想精髓同中华优秀传统文化精华贯通起来，筑牢道路根基、打开创新空间、巩固文化主体性，让马克思主义成为中国的、中华优秀传统文化成为现代的。",
+                "④ 习近平新时代中国特色社会主义思想是“两个结合”的重大成果，以“十个明确”“十四个坚持”“十三个方面成就”等原创性理论贡献，形成了系统科学的理论体系。",
+                "⑤ 这一思想以“六个必须坚持”为世界观和方法论，实现了马克思主义中国化时代化新的飞跃，为强国建设、民族复兴提供了根本遵循。"
+              ],
+              "type": "essay",
+              "n": 38
+            }
+          ]
+        },
+        {
+          "key": "material",
+          "title": "五、材料分析题",
+          "meta": "2小题，每小题5分，共10分",
+          "questions": [
+            {
+              "q": "阅读材料，回答问题。",
+              "material": "某省把教育、科技、人才作为高质量发展的“一号工程”：支持高校增设人工智能、集成电路、生物医药等紧缺学科，建设省实验室和概念验证中心；实施“揭榜挂帅”，让企业出题、高校院所答题；推进职普融通、产教融合、科教融汇，培养大国工匠和高技能人才；同时强调“为党育人、为国育才”，把立德树人贯穿教育全过程。",
+              "asks": [
+                "结合材料，说明为什么要一体推进教育、科技、人才发展。",
+                "结合材料，谈谈如何加快建设教育强国、科技强国、人才强国。"
+              ],
+              "answer": [
+                "（1）① 教育、科技、人才是全面建设社会主义现代化国家的基础性、战略性支撑。② 科技是第一生产力、人才是第一资源、创新是第一动力。③ 三者内在一致、相互支撑：科技创新靠人才，人才培养靠教育。④ 一体推进能够形成推动高质量发展的倍增效应，开辟发展新领域新赛道、塑造发展新动能新优势。",
+                "（2）① 坚持教育优先发展、科技自立自强、人才引领驱动，加快建设教育强国、科技强国、人才强国。② 落实立德树人根本任务，坚持为党育人、为国育才。③ 加强基础研究和战略科技力量，健全新型举国体制，打好关键核心技术攻坚战。④ 深化教育科技人才体制机制一体改革，推进职普融通、产教融合、科教融汇。⑤ 完善人才战略布局，自主培养拔尖创新人才，聚天下英才而用之。"
+              ],
+              "type": "material",
+              "n": 39
+            },
+            {
+              "q": "阅读材料，回答问题。",
+              "material": "某县过去靠开矿、办小工厂增加收入，山体破坏、河水浑浊。近年来，县里关停污染企业，实施矿山生态修复，落实河长制、林长制，划定生态保护红线；同时发展生态旅游、林下经济和特色农产品，村民收入不降反增。县里还建设污水处理厂、垃圾分类设施，倡导绿色生活方式。",
+              "asks": [
+                "结合材料，说明为什么“绿水青山就是金山银山”。",
+                "结合材料，谈谈如何推进人与自然和谐共生的现代化。"
+              ],
+              "answer": [
+                "（1）① 生态兴则文明兴，生态衰则文明衰。② 保护生态环境就是保护生产力，改善生态环境就是发展生产力。③ 良好生态环境是最普惠的民生福祉。④ 材料中关停污染企业、修复生态，短期可能减少收入，但换来了生态旅游、林下经济等新产业，实现了生态保护与经济发展、民生改善的良性循环。",
+                "（2）① 坚持人与自然和谐共生，牢固树立和践行绿水青山就是金山银山的理念。② 坚持节约优先、保护优先、自然恢复为主的方针，统筹山水林田湖草沙一体化保护和系统治理。③ 加快发展方式绿色转型，推动产业结构、能源结构优化，积极稳妥推进碳达峰碳中和。④ 健全生态文明制度体系，落实生态保护红线、河长制、林长制等制度。⑤ 倡导绿色生活方式，形成全社会共同参与的良好风尚。"
+              ],
+              "type": "material",
+              "n": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "label": "试卷二",
+      "short": "B卷",
+      "title": "《习近平新时代中国特色社会主义思想概论》期末模拟试卷（二）",
+      "subtitle": "期末模拟 · 闭卷",
+      "notes": [
+        "本卷共40题，满分100分，考试时间120分钟。",
+        "单项选择题每小题只有一个正确选项；多项选择题每小题有两个或两个以上正确选项，多选、错选、漏选均不得分。",
+        "简答题、论述题和材料分析题按要点给分，考生只要言之有理、符合题意，可酌情给分。",
+        "答案默认折叠，点击题目下方“参考答案”查看；点击顶部“展开全部答案”可一次展开本卷答案。"
+      ],
+      "sections": [
+        {
+          "key": "single",
+          "title": "一、单项选择题",
+          "meta": "20小题，每小题1分，共20分",
+          "questions": [
+            {
+              "type": "single",
+              "q": "（ ）把习近平新时代中国特色社会主义思想确立为党必须长期坚持的思想并写入党章。",
+              "opts": [
+                "党的十八大",
+                "党的十九大",
+                "党的十九届六中全会",
+                "党的二十大"
+              ],
+              "ans": "B",
+              "n": 1
+            },
+            {
+              "type": "single",
+              "q": "（ ）宣布，中国特色社会主义进入了新时代，这是我国发展新的历史方位。",
+              "opts": [
+                "党的十七大",
+                "党的十八大",
+                "党的十九大",
+                "党的二十大"
+              ],
+              "ans": "C",
+              "n": 2
+            },
+            {
+              "type": "single",
+              "q": "（ ）是坚持和发展中国特色社会主义的行动指南。",
+              "opts": [
+                "党的基本路线",
+                "党的基本理论",
+                "党的基本方略",
+                "党的基本政策"
+              ],
+              "ans": "B",
+              "n": 3
+            },
+            {
+              "type": "single",
+              "q": "习近平指出：“一百年来，中国共产党团结带领中国人民进行的一切奋斗、一切牺牲、一切创造，归结起来就是一个主题：（ ）。”",
+              "opts": [
+                "实现中华民族伟大复兴",
+                "走中国特色社会主义道路",
+                "促进人的全面发展",
+                "坚持中国共产党领导"
+              ],
+              "ans": "A",
+              "n": 4
+            },
+            {
+              "type": "single",
+              "q": "（ ）是推进现代化最坚实的根基、最深厚的力量。",
+              "opts": [
+                "文化",
+                "中国共产党的领导",
+                "人民",
+                "中华文明"
+              ],
+              "ans": "C",
+              "n": 5
+            },
+            {
+              "type": "single",
+              "q": "中国共产党是以（ ）为根本组织原则和领导制度。",
+              "opts": [
+                "群众路线",
+                "民主集中制",
+                "党章",
+                "政治纪律"
+              ],
+              "ans": "B",
+              "n": 6
+            },
+            {
+              "type": "single",
+              "q": "（ ）是中国特色社会主义最本质的特征。",
+              "opts": [
+                "以经济建设为中心",
+                "以人为本",
+                "“五位一体”总体布局",
+                "中国共产党的领导"
+              ],
+              "ans": "D",
+              "n": 7
+            },
+            {
+              "type": "single",
+              "q": "党的十九届六中全会进一步明确，必须坚持（ ）的发展思想，发展全过程人民民主，推动人的全面发展、全体人民共同富裕取得更为明显的实质性进展。",
+              "opts": [
+                "群众路线是根本工作路线",
+                "党的建设",
+                "经济社会协调发展",
+                "以人民为中心"
+              ],
+              "ans": "D",
+              "n": 8
+            },
+            {
+              "type": "single",
+              "q": "全面深化改革必须始终站稳人民立场，坚持（ ）的改革价值取向。",
+              "opts": [
+                "以人民为中心",
+                "社会主义本质要求",
+                "党的性质宗旨",
+                "社会主义发展"
+              ],
+              "ans": "A",
+              "n": 9
+            },
+            {
+              "type": "single",
+              "q": "引领发展的第一动力是（ ）。",
+              "opts": [
+                "创新",
+                "协调",
+                "绿色",
+                "开放"
+              ],
+              "ans": "A",
+              "n": 10
+            },
+            {
+              "type": "single",
+              "q": "（ ）是民族振兴、社会进步的基石。",
+              "opts": [
+                "科技",
+                "教育",
+                "共同富裕",
+                "人才"
+              ],
+              "ans": "B",
+              "n": 11
+            },
+            {
+              "type": "single",
+              "q": "（ ）是国家强盛之基、安全之要。",
+              "opts": [
+                "科技自立自强",
+                "人才引进",
+                "共同富裕",
+                "改革开放"
+              ],
+              "ans": "A",
+              "n": 12
+            },
+            {
+              "type": "single",
+              "q": "（ ）是人民当家作主和依法治国的根本保证。",
+              "opts": [
+                "人民民主",
+                "党的领导",
+                "宪法",
+                "全过程民主"
+              ],
+              "ans": "B",
+              "n": 13
+            },
+            {
+              "type": "single",
+              "q": "人民民主是社会主义的生命，（ ）是社会主义民主政治的本质属性。",
+              "opts": [
+                "全过程人民民主",
+                "全面建设社会主义现代化国家",
+                "全面深化改革",
+                "全面依法治国"
+              ],
+              "ans": "A",
+              "n": 14
+            },
+            {
+              "type": "single",
+              "q": "（ ）是推进全面依法治国的总抓手。",
+              "opts": [
+                "中国特色社会主义法治国家",
+                "中国特色社会主义法治体系",
+                "中国特色社会主义法治道路",
+                "中国特色社会主义法治制度"
+              ],
+              "ans": "B",
+              "n": 15
+            },
+            {
+              "type": "single",
+              "q": "（ ）是社会主义法治最根本的保证。",
+              "opts": [
+                "中国特色社会主义制度",
+                "党的领导",
+                "严密的法治监督体系",
+                "全面深化改革"
+              ],
+              "ans": "B",
+              "n": 16
+            },
+            {
+              "type": "single",
+              "q": "建设社会主义文化强国、推动社会主义文化繁荣兴盛，关键在于（ ）。",
+              "opts": [
+                "坚定中国特色社会主义文化自信",
+                "坚持马克思主义在意识形态领域的指导",
+                "以社会主义核心价值观引领文化建设",
+                "缩小城乡公共文化服务差距"
+              ],
+              "ans": "A",
+              "n": 17
+            },
+            {
+              "type": "single",
+              "q": "（ ）是最基本的民生，是劳动者赖以生存和发展的基础、共享经济发展成果的基本条件，关系到亿万劳动者及其家庭的切身利益。",
+              "opts": [
+                "社会保障",
+                "教育",
+                "就业",
+                "医疗"
+              ],
+              "ans": "C",
+              "n": 18
+            },
+            {
+              "type": "single",
+              "q": "建设生态文明，我们应该树立（ ）的理念。",
+              "opts": [
+                "尊重自然、敬畏自然、爱护自然",
+                "尊重自然、爱护自然、战胜自然",
+                "尊重自然、顺应自然、战胜自然",
+                "尊重自然、顺应自然、保护自然"
+              ],
+              "ans": "D",
+              "n": 19
+            },
+            {
+              "type": "single",
+              "q": "党的建设的一贯要求和根本方针是（ ）。",
+              "opts": [
+                "把思想建设放在首位",
+                "把政治建设放在首位",
+                "党要管党，从严治党",
+                "关键在严，要害在治"
+              ],
+              "ans": "C",
+              "n": 20
+            }
+          ]
+        },
+        {
+          "key": "multi",
+          "title": "二、多项选择题",
+          "meta": "10小题，每小题2分，共20分",
+          "questions": [
+            {
+              "type": "multi",
+              "q": "习近平新时代中国特色社会主义思想，是马克思主义基本原理同（ ）相结合的重大成果，是坚持“两个结合”的光辉典范。“两个结合”是我们党在探索中国特色社会主义道路中得出的规律性认识，是我们取得成功的最大法宝。",
+              "opts": [
+                "中国具体实际",
+                "中华优秀传统文化",
+                "社会主义文化",
+                "中国精神"
+              ],
+              "ans": "AB",
+              "n": 21
+            },
+            {
+              "type": "multi",
+              "q": "中国特色社会主义是（ ）。",
+              "opts": [
+                "在改革开放40多年的伟大实践中得来的",
+                "在新中国成立70多年的持续探索中得来的",
+                "在中国共产党领导人民进行伟大社会革命100多年的实践中得来的",
+                "在近代以来中华民族由衰到盛180多年的历史进程中得来的"
+              ],
+              "ans": "ABCD",
+              "n": 22
+            },
+            {
+              "type": "multi",
+              "q": "实现中华民族伟大复兴的中国梦，本质是（ ）。",
+              "opts": [
+                "国家富强",
+                "民族振兴",
+                "人民幸福",
+                "世界大同"
+              ],
+              "ans": "ABC",
+              "n": 23
+            },
+            {
+              "type": "multi",
+              "q": "全面加强党的领导，（ ）。",
+              "opts": [
+                "使我们有效应对严峻复杂的国际形势和接踵而至的巨大风险挑战",
+                "有力推进了党和国家各项事业的顺利发展",
+                "胜利实现了全面建成小康社会的战略目标",
+                "开启了全面建设社会主义现代化国家新征程"
+              ],
+              "ans": "ABCD",
+              "n": 24
+            },
+            {
+              "type": "multi",
+              "q": "党的十九届六中全会把“发展全过程人民民主”写进了《决议》，强调必须坚持（ ）有机统一，积极发展全过程人民民主。这是对马克思主义人民民主思想的继承和发展，是中国特色社会主义民主理论的重大创新成果。",
+              "opts": [
+                "党的领导",
+                "人民当家作主",
+                "依法治国",
+                "积极发展基层民主"
+              ],
+              "ans": "ABC",
+              "n": 25
+            },
+            {
+              "type": "multi",
+              "q": "实施（ ）是增强综合国力、满足人民群众美好生活需要的必然要求，是建设教育强国、科技强国、人才强国的重大举措。",
+              "opts": [
+                "科教兴国战略",
+                "人才强国战略",
+                "创新驱动发展战略",
+                "“四个全面”战略布局"
+              ],
+              "ans": "ABC",
+              "n": 26
+            },
+            {
+              "type": "multi",
+              "q": "全过程人民民主实现了（ ）。",
+              "opts": [
+                "过程民主和成果民主相统一",
+                "程序民主和实质民主相统一",
+                "直接民主和间接民主相统一",
+                "人民民主和国家意志相统一"
+              ],
+              "ans": "ABCD",
+              "n": 27
+            },
+            {
+              "type": "multi",
+              "q": "中华文明的突出特性包括（ ）。",
+              "opts": [
+                "连续性",
+                "创新性",
+                "统一性",
+                "包容性",
+                "和平性"
+              ],
+              "ans": "ABCDE",
+              "n": 28
+            },
+            {
+              "type": "multi",
+              "q": "坚持（ ）是保障和改善民生的重要方针。",
+              "opts": [
+                "尽力而为",
+                "量力而行",
+                "综合治理",
+                "源头治理"
+              ],
+              "ans": "AB",
+              "n": 29
+            },
+            {
+              "type": "multi",
+              "q": "建设生态文明就要（ ）。",
+              "opts": [
+                "树立尊重自然、顺应自然、保护自然的生态文明理念",
+                "着力建设资源节约型、环境友好型社会",
+                "坚持节约优先、保护优先、自然恢复为主的方针",
+                "坚持节约资源和保护环境的基本国策"
+              ],
+              "ans": "ABCD",
+              "n": 30
+            }
+          ]
+        },
+        {
+          "key": "short",
+          "title": "三、简答题",
+          "meta": "6小题，每小题5分，共30分",
+          "questions": [
+            {
+              "q": "“十个明确”“十四个坚持”“十三个方面成就”的内涵是什么？三者之间是什么关系？",
+              "answer": [
+                "① “十个明确”从理论层面明确新时代坚持和发展中国特色社会主义的总目标、总任务、总体布局、战略布局等，构成这一思想的“四梁八柱”。",
+                "② “十四个坚持”从实践层面提出新时代坚持和发展中国特色社会主义的基本方略，是行动纲领。",
+                "③ “十三个方面成就”系统总结党的十八大以来党和国家事业取得的历史性成就、发生的历史性变革。",
+                "④ 三者内在贯通、有机统一，共同构成习近平新时代中国特色社会主义思想的科学体系；党的二十大提出“六个必须坚持”，概括了这一思想的世界观、方法论和贯穿其中的立场观点方法。"
+              ],
+              "type": "short",
+              "n": 31
+            },
+            {
+              "q": "为什么必须坚持以人民为中心的发展思想？",
+              "answer": [
+                "① 人民是历史的创造者，是决定党和国家前途命运的根本力量。",
+                "② 党的初心使命是为中国人民谋幸福、为中华民族谋复兴，根本宗旨是全心全意为人民服务。",
+                "③ 新时代我国社会主要矛盾是人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾，必须把人民对美好生活的向往作为奋斗目标。",
+                "④ 坚持发展为了人民、发展依靠人民、发展成果由人民共享，推动人的全面发展、全体人民共同富裕取得更为明显的实质性进展。",
+                "⑤ 江山就是人民，人民就是江山；必须始终保持党同人民群众的血肉联系。"
+              ],
+              "type": "short",
+              "n": 32
+            },
+            {
+              "q": "什么是全过程人民民主？它有哪些显著优势？",
+              "answer": [
+                "① 全过程人民民主是社会主义民主政治的本质属性，是最广泛、最真实、最管用的社会主义民主。",
+                "② 它是全链条、全方位、全覆盖的民主，把选举民主和协商民主、过程民主和成果民主、程序民主和实质民主、直接民主和间接民主、人民民主和国家意志统一起来。",
+                "③ 坚持党的领导、人民当家作主、依法治国有机统一，是发展全过程人民民主的根本保证。",
+                "④ 它扎根中国社会土壤，能够有效反映人民意愿、保障人民权益、激发人民创造活力，避免一些国家“投票时被唤醒、投票后就休眠”的形式主义民主。",
+                "⑤ 发展全过程人民民主，必须健全人民代表大会制度、中国共产党领导的多党合作和政治协商制度、民族区域自治制度、基层群众自治制度，扩大人民有序政治参与。"
+              ],
+              "type": "short",
+              "n": 33
+            },
+            {
+              "q": "全面深化改革的总目标是什么？如何推进国家治理体系和治理能力现代化？",
+              "answer": [
+                "① 总目标是完善和发展中国特色社会主义制度、推进国家治理体系和治理能力现代化。",
+                "② 前者规定根本方向，后者规定实现路径，二者相辅相成、有机统一。",
+                "③ 坚持党的全面领导，坚持以人民为中心，坚持守正创新，坚持系统观念。",
+                "④ 处理好顶层设计与实践探索、战略与策略、守正与创新、效率与公平、活力与秩序、自立自强与对外开放等重大关系。",
+                "⑤ 突出制度建设主线，推动各方面制度更加成熟更加定型，把制度优势转化为治理效能。"
+              ],
+              "type": "short",
+              "n": 34
+            },
+            {
+              "q": "保障和改善民生的基本思路和重点任务是什么？",
+              "answer": [
+                "① 工作思路是坚守底线、突出重点、完善制度、引导预期；重要方针是尽力而为、量力而行。",
+                "② 就业是最基本的民生，实施就业优先战略，促进高质量充分就业。",
+                "③ 完善收入分配制度，健全社会保障体系，推进教育、医疗、住房、养老、托幼等基本公共服务均等化。",
+                "④ 加强和创新社会治理，建设人人有责、人人尽责、人人享有的社会治理共同体。",
+                "⑤ 扎实推进共同富裕，让现代化建设成果更多更公平惠及全体人民。"
+              ],
+              "type": "short",
+              "n": 35
+            },
+            {
+              "q": "新时代党的建设总要求是什么？为什么必须把党的政治建设摆在首位？",
+              "answer": [
+                "① 新时代党的建设总要求是：坚持和加强党的全面领导，坚持党要管党、全面从严治党，以加强党的长期执政能力建设、先进性和纯洁性建设为主线，以党的政治建设为统领，以坚定理想信念宗旨为根基，以调动全党积极性、主动性、创造性为着力点，全面推进党的政治建设、思想建设、组织建设、作风建设、纪律建设，把制度建设贯穿其中，深入推进反腐败斗争，不断提高党的建设质量，把党建设成为始终走在时代前列、人民衷心拥护、勇于自我革命、经得起各种风浪考验、朝气蓬勃的马克思主义执政党。",
+                "② 党的政治建设是党的根本性建设，决定党的建设方向和效果。",
+                "③ 保证全党服从中央、坚持党中央权威和集中统一领导，是党的政治建设的首要任务。",
+                "④ 严明政治纪律和政治规矩，在政治立场、政治方向、政治原则、政治道路上同党中央保持高度一致，才能营造风清气正的良好政治生态。"
+              ],
+              "type": "short",
+              "n": 36
+            }
+          ]
+        },
+        {
+          "key": "essay",
+          "title": "四、论述题",
+          "meta": "2小题，每小题10分，共20分",
+          "questions": [
+            {
+              "q": "结合“两个确立”，论述坚决做到“两个维护”的重大意义。",
+              "answer": [
+                "① “两个确立”，就是确立习近平同志党中央的核心、全党的核心地位，确立习近平新时代中国特色社会主义思想的指导地位。",
+                "② 这是党在新时代取得的重大政治成果，反映了全党全军全国各族人民共同心愿，对新时代党和国家事业发展、对推进中华民族伟大复兴历史进程具有决定性意义。",
+                "③ “两个维护”，就是坚决维护习近平总书记党中央的核心、全党的核心地位，坚决维护党中央权威和集中统一领导。",
+                "④ 做到“两个维护”，必须增强“四个意识”、坚定“四个自信”，不断提高政治判断力、政治领悟力、政治执行力。",
+                "⑤ 要把“两个维护”落实到实际行动上，体现在贯彻落实党中央决策部署的实效上，确保全党团结统一、步调一致向前进。"
+              ],
+              "type": "essay",
+              "n": 37
+            },
+            {
+              "q": "结合中国式现代化，论述为什么“第二个结合”是又一次思想解放。",
+              "answer": [
+                "① “第二个结合”，就是马克思主义基本原理同中华优秀传统文化相结合。",
+                "② 它破除了古今对立、中西对立的思维定势，让我们能够在更广阔的文化空间中充分运用中华优秀传统文化资源，探索面向未来的理论和制度创新。",
+                "③ 它筑牢了道路根基，使中国特色社会主义道路有了更加深厚的历史文化底蕴；打开了创新空间，巩固了文化主体性。",
+                "④ 它让马克思主义成为中国的、中华优秀传统文化成为现代的，推动形成中国式现代化的文化形态，建设中华民族现代文明。",
+                "⑤ 坚持“第二个结合”，必须坚持守正创新，坚持创造性转化、创新性发展，坚持马克思主义在意识形态领域指导地位，反对文化虚无主义和全盘复古。"
+              ],
+              "type": "essay",
+              "n": 38
+            }
+          ]
+        },
+        {
+          "key": "material",
+          "title": "五、材料分析题",
+          "meta": "2小题，每小题5分，共10分",
+          "questions": [
+            {
+              "q": "阅读材料，回答问题。",
+              "material": "某市博物馆推出“夜游博物馆”、沉浸式展览和文创产品，让文物“活起来”；中小学开展非遗进校园、戏曲进课堂；短视频平台上，国潮服饰、传统节日、古籍修复等内容受到年轻人追捧。与此同时，个别网络作品存在恶搞经典、歪曲历史、泛娱乐化等问题。",
+              "asks": [
+                "结合材料，说明为什么要坚定文化自信。",
+                "结合材料，谈谈如何推动中华优秀传统文化创造性转化、创新性发展。"
+              ],
+              "answer": [
+                "（1）① 文化自信是一个国家、一个民族发展中更基本、更深沉、更持久的力量。② 坚定文化自信，事关国运兴衰、事关文化安全、事关民族精神独立性。③ 中华优秀传统文化是中华民族的根和魂，是中国特色社会主义植根的文化沃土。④ 坚定文化自信，才能坚持走自己的路，建设中华民族现代文明。",
+                "（2）① 坚持马克思主义在意识形态领域指导地位，树立正确的历史观、民族观、国家观、文化观。② 坚持创造性转化、创新性发展，取其精华、去其糟粕，使中华优秀传统文化与当代文化相适应、与现代社会相协调。③ 推动文化事业和文化产业繁荣发展，运用博物馆、非遗、短视频等载体，让传统文化融入日常生活。④ 坚持以人民为中心的创作导向，把社会效益放在首位，抵制恶搞经典、歪曲历史等错误倾向。⑤ 加强国际传播，讲好中国故事，提升国家文化软实力。"
+              ],
+              "type": "material",
+              "n": 39
+            },
+            {
+              "q": "阅读材料，回答问题。",
+              "material": "某街道建立“社区议事厅”，由社区党组织牵头，居民代表、物业、业委会、驻区单位共同商议停车管理、加装电梯、养老服务等事项；推行“网格化+数字化”，网格员及时收集诉求，小事不出网格、大事不出社区；设立矛盾纠纷调解室，邀请律师、乡贤、志愿者参与调解。",
+              "asks": [
+                "结合材料，说明为什么要加强和创新基层社会治理。",
+                "结合材料，谈谈如何构建共建共治共享的社会治理格局。"
+              ],
+              "answer": [
+                "（1）① 基层治理是国家治理的基石，基层稳则天下安。② 加强和创新基层社会治理，是推进国家治理体系和治理能力现代化的重要内容。③ 有利于及时回应群众诉求、化解社会矛盾、维护社会和谐稳定。④ 有利于坚持以人民为中心，打通服务群众“最后一公里”。",
+                "（2）① 坚持党建引领，发挥基层党组织领导核心作用。② 坚持共建共治共享，完善党委领导、政府负责、民主协商、社会协同、公众参与、法治保障、科技支撑的社会治理体系。③ 健全基层群众自治机制，发挥居民议事会、业委会、物业、社会组织等作用。④ 坚持自治、法治、德治相结合，推进网格化、精细化、信息化治理。⑤ 完善矛盾纠纷多元化解机制，建设人人有责、人人尽责、人人享有的社会治理共同体。"
+              ],
+              "type": "material",
+              "n": 40
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};</script>
+<script>
+(function () {
+  'use strict';
+
+  var DATA = window.EXAM_DATA;
+  var app = document.getElementById('app');
+  var tabs = document.getElementById('tabs');
+  var toggleAllBtn = document.getElementById('toggleAll');
+  var printBtn = document.getElementById('printBtn');
+  var validIds = DATA.papers.map(function (paper) { return paper.id; });
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function letterAt(index) {
+    return 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.charAt(index);
+  }
+
+  function renderAnswer(question) {
+    var body;
+    if (question.type === 'single' || question.type === 'multi') {
+      body = '<p><span class="ans-key">答案</span><span class="ans-letters">' +
+        escapeHtml(question.ans.split('').join(' ')) + '</span></p>';
+    } else {
+      body = question.answer.map(function (paragraph) {
+        return '<p>' + escapeHtml(paragraph) + '</p>';
+      }).join('');
+    }
+    return '<details class="answer"><summary>参考答案</summary><div class="answer-body">' + body + '</div></details>';
+  }
+
+  function renderQuestion(question, paperId) {
+    var html = '<article class="q" id="q-' + paperId + '-' + question.n + '">';
+    html += '<div class="q-head"><span class="q-no">' + question.n + '.</span><div class="q-stem">';
+
+    if (question.type === 'material') {
+      html += '<p>' + escapeHtml(question.q) + '</p></div></div>';
+      html += '<div class="material"><span class="material-label">材料</span>' + escapeHtml(question.material) + '</div>';
+      html += '<div class="asks">';
+      question.asks.forEach(function (ask, index) {
+        html += '<p><span class="subq">（' + (index + 1) + '）</span>' + escapeHtml(ask) + '</p>';
+      });
+      html += '</div>';
+    } else {
+      html += '<p>' + escapeHtml(question.q) + '</p></div></div>';
+      if (question.opts && question.opts.length) {
+        html += '<div class="opts">';
+        question.opts.forEach(function (option, index) {
+          html += '<div class="opt"><span class="opt-label">' + letterAt(index) + '</span><span>' +
+            escapeHtml(option) + '</span></div>';
+        });
+        html += '</div>';
+      }
+    }
+
+    html += renderAnswer(question);
+    html += '</article>';
+    return html;
+  }
+
+  function renderPaper(paper) {
+    var html = '<article class="paper" data-paper="' + paper.id + '" id="paper-' + paper.id + '">';
+    html += '<header class="paper-head">';
+    html += '<div class="eyebrow">期末复习 · 模拟试卷</div>';
+    html += '<h1>' + escapeHtml(paper.title) + '</h1>';
+    html += '<div class="subtitle">' + escapeHtml(paper.subtitle) + '</div>';
+    html += '<div class="meta-row"><span>考试时间：120分钟</span><span>满分：100分</span><span>闭卷</span></div>';
+    html += '</header>';
+    html += '<div class="info-line"><span>姓名：____________</span><span>学号：____________</span><span>班级：____________</span></div>';
+    html += '<div class="notice"><strong>考试说明</strong><ol>';
+    paper.notes.forEach(function (note) {
+      html += '<li>' + escapeHtml(note) + '</li>';
+    });
+    html += '</ol></div>';
+
+    paper.sections.forEach(function (section) {
+      html += '<section class="section" id="' + paper.id + '-' + section.key + '">';
+      html += '<div class="section-title"><h2>' + escapeHtml(section.title) + '</h2><span>' +
+        escapeHtml(section.meta) + '</span></div>';
+      section.questions.forEach(function (question) {
+        html += renderQuestion(question, paper.id);
+      });
+      html += '</section>';
+    });
+
+    html += '</article>';
+    return html;
+  }
+
+  function currentPaperId() {
+    var hash = window.location.hash.replace('#', '');
+    return validIds.indexOf(hash) >= 0 ? hash : DATA.papers[0].id;
+  }
+
+  function visiblePaper() {
+    return document.querySelector('.paper:not([hidden])');
+  }
+
+  function updateToggleLabel() {
+    var paper = visiblePaper();
+    if (!paper) return;
+    var details = paper.querySelectorAll('details.answer');
+    var allOpen = details.length > 0 && Array.prototype.every.call(details, function (item) {
+      return item.open;
+    });
+    toggleAllBtn.textContent = allOpen ? '收起全部答案' : '展开全部答案';
+  }
+
+  function activatePaper(id, shouldScroll) {
+    if (validIds.indexOf(id) < 0) id = DATA.papers[0].id;
+    document.querySelectorAll('.paper').forEach(function (paper) {
+      paper.hidden = paper.getAttribute('data-paper') !== id;
+    });
+    document.querySelectorAll('.tab').forEach(function (tab) {
+      var active = tab.getAttribute('data-paper') === id;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    if (window.location.hash !== '#' + id) {
+      history.replaceState(null, '', '#' + id);
+    }
+    updateToggleLabel();
+    if (shouldScroll) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function renderTabs() {
+    tabs.innerHTML = DATA.papers.map(function (paper) {
+      return '<button class="tab" type="button" role="tab" data-paper="' + paper.id +
+        '" aria-selected="false"><b>' + escapeHtml(paper.label) + '</b><span>' +
+        escapeHtml(paper.short) + '</span></button>';
+    }).join('');
+  }
+
+  renderTabs();
+  app.innerHTML = DATA.papers.map(renderPaper).join('');
+
+  tabs.addEventListener('click', function (event) {
+    var button = event.target.closest('.tab');
+    if (!button) return;
+    activatePaper(button.getAttribute('data-paper'), true);
+  });
+
+  window.addEventListener('hashchange', function () {
+    activatePaper(currentPaperId(), false);
+  });
+
+  toggleAllBtn.addEventListener('click', function () {
+    var paper = visiblePaper();
+    if (!paper) return;
+    var details = paper.querySelectorAll('details.answer');
+    var allOpen = details.length > 0 && Array.prototype.every.call(details, function (item) {
+      return item.open;
+    });
+    details.forEach(function (item) {
+      item.open = !allOpen;
+    });
+    updateToggleLabel();
+  });
+
+  app.addEventListener('toggle', function () {
+    updateToggleLabel();
+  }, true);
+
+  printBtn.addEventListener('click', function () {
+    window.print();
+  });
+
+  activatePaper(currentPaperId(), false);
+})();
+</script>
+</body>
+</html>

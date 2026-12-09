@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>习近平新时代中国特色社会主义思想概论 · 期末模拟卷</title>
+<meta name="description" content="《习近平新时代中国特色社会主义思想概论》期末模拟试卷两套，含单选、多选、简答、论述与材料分析题，参考答案可折叠。">
+<style>
+:root{
+  --ink:#241d18;
+  --muted:#75695e;
+  --paper:#fffdf8;
+  --bg:#eee7dc;
+  --primary:#8c2f2f;
+  --primary-dark:#682121;
+  --primary-soft:#f3e5e1;
+  --line:#ded1c1;
+  --line-soft:#ece2d5;
+  --gold:#ad8549;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(173,133,73,.08), transparent 28rem),
+    radial-gradient(circle at 88% 18%, rgba(140,47,47,.06), transparent 30rem),
+    var(--bg);
+  font-family:var(--serif);
+  line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit}
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(248,244,237,.94);
+  border-bottom:1px solid rgba(120,95,70,.18);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.topbar-inner{
+  max-width:1080px;
+  margin:0 auto;
+  padding:10px 22px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  color:var(--primary-dark);
+  font-weight:700;
+  font-size:18px;
+  letter-spacing:.04em;
+  white-space:nowrap;
+}
+.brand small{
+  color:var(--muted);
+  font-family:var(--sans);
+  font-size:11px;
+  font-weight:400;
+  letter-spacing:.06em;
+}
+.tabs{
+  display:flex;
+  gap:3px;
+  padding:4px;
+  background:#e5dacb;
+  border-radius:999px;
+}
+.tab{
+  appearance:none;
+  border:0;
+  background:transparent;
+  color:#5f5348;
+  padding:7px 16px;
+  border-radius:999px;
+  cursor:pointer;
+  display:flex;
+  align-items:baseline;
+  gap:7px;
+  transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+  font-family:var(--sans);
+  font-size:14px;
+  white-space:nowrap;
+}
+.tab b{font-weight:600}
+.tab span{font-size:10px;opacity:.66;letter-spacing:.08em}
+.tab:hover{background:rgba(255,255,255,.55)}
+.tab.active{
+  background:var(--primary);
+  color:#fff;
+  box-shadow:0 4px 12px rgba(104,33,33,.22);
+}
+.tools{
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.btn{
+  appearance:none;
+  border:1px solid transparent;
+  border-radius:8px;
+  padding:8px 14px;
+  cursor:pointer;
+  font-family:var(--sans);
+  font-size:13px;
+  line-height:1.2;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .12s ease;
+  white-space:nowrap;
+}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{
+  color:var(--primary-dark);
+  border-color:#d8c8b7;
+  background:#fffaf2;
+}
+.btn.ghost:hover{background:var(--primary-soft);border-color:#c9b29e}
+.btn.solid{
+  color:#fff;
+  background:var(--primary);
+  border-color:var(--primary);
+  box-shadow:0 4px 12px rgba(104,33,33,.18);
+}
+.btn.solid:hover{background:var(--primary-dark)}
+.paper{
+  position:relative;
+  max-width:960px;
+  margin:30px auto 44px;
+  padding:48px 56px 58px;
+  background:var(--paper);
+  border:1px solid #e6d9c9;
+  box-shadow:0 20px 55px rgba(60,42,24,.11),0 2px 7px rgba(60,42,24,.05);
+}
+.paper::before{
+  content:"";
+  position:absolute;
+  inset:11px;
+  border:1px solid rgba(140,47,47,.13);
+  pointer-events:none;
+}
+.paper::after{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:4px;
+  background:linear-gradient(90deg,var(--primary-dark),var(--primary) 42%,var(--gold) 70%,var(--primary));
+  opacity:.86;
+}
+.paper-head{
+  text-align:center;
+  padding:4px 0 22px;
+  border-bottom:2px solid var(--primary);
+}
+.eyebrow{
+  color:var(--gold);
+  font-family:var(--sans);
+  font-size:11px;
+  letter-spacing:.34em;
+  margin-bottom:10px;
+}
+.paper-head h1{
+  margin:0;
+  color:var(--primary-dark);
+  font-size:29px;
+  line-height:1.45;
+  letter-spacing:.02em;
+  font-weight:700;
+}
+.subtitle{
+  margin-top:8px;
+  color:var(--muted);
+  font-size:14px;
+  letter-spacing:.06em;
+}
+.meta-row{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px 26px;
+  margin-top:12px;
+  color:#4c4035;
+  font-family:var(--sans);
+  font-size:13px;
+}
+.meta-row span{position:relative}
+.meta-row span + span::before{
+  content:"·";
+  position:absolute;
+  left:-15px;
+  color:#b7a38d;
+}
+.info-line{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 28px;
+  margin:20px 0 4px;
+  color:#4e4238;
+  font-size:14px;
+}
+.notice{
+  margin:18px 0 8px;
+  padding:14px 18px 13px;
+  background:#faf5ec;
+  border-left:3px solid var(--gold);
+  color:#5b4e42;
+  font-size:13.5px;
+}
+.notice strong{
+  display:block;
+  color:var(--primary-dark);
+  font-size:13px;
+  letter-spacing:.12em;
+  margin-bottom:4px;
+}
+.notice ol{
+  margin:0;
+  padding-left:1.35em;
+}
+.notice li{margin:2px 0}
+.section{margin-top:36px}
+.section-title{
+  display:flex;
+  align-items:baseline;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:6px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--line);
+}
+.section-title h2{
+  margin:0;
+  color:var(--primary-dark);
+  font-size:20px;
+  letter-spacing:.03em;
+}
+.section-title span{
+  color:var(--muted);
+  font-family:var(--sans);
+  font-size:12px;
+}
+.q{
+  padding:18px 0 16px;
+  border-bottom:1px dashed var(--line-soft);
+  break-inside:avoid;
+  page-break-inside:avoid;
+}
+.q:last-child{border-bottom:0}
+.q-head{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+}
+.q-no{
+  flex:0 0 auto;
+  min-width:2.25em;
+  color:var(--primary);
+  font-family:var(--sans);
+  font-weight:700;
+  font-size:15px;
+  line-height:1.9;
+}
+.q-stem{
+  flex:1;
+  font-size:16.5px;
+  line-height:1.85;
+}
+.q-stem p{margin:0}
+.opts{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px 24px;
+  margin:10px 0 0 2.35em;
+}
+.opt{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  font-size:15.5px;
+  line-height:1.7;
+}
+.opt-label{
+  flex:0 0 auto;
+  width:22px;
+  height:22px;
+  margin-top:2px;
+  border:1px solid #d7c5b2;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--primary);
+  font-family:var(--sans);
+  font-size:11px;
+  font-weight:600;
+  background:#fffaf3;
+}
+.material{
+  position:relative;
+  margin:12px 0 0 2.35em;
+  padding:15px 17px 14px;
+  background:#f8f2e8;
+  border:1px solid #e5d6c3;
+  color:#41372e;
+  font-size:15px;
+  line-height:1.85;
+}
+.material-label{
+  display:inline-block;
+  margin-right:8px;
+  padding:1px 7px;
+  color:#fff;
+  background:var(--gold);
+  font-family:var(--sans);
+  font-size:11px;
+  letter-spacing:.08em;
+  vertical-align:1px;
+}
+.asks{
+  margin:10px 0 0 2.35em;
+  font-size:15.5px;
+}
+.asks p{margin:3px 0}
+.subq{
+  color:var(--primary-dark);
+  font-weight:700;
+}
+details.answer{
+  margin:12px 0 0 2.35em;
+  border:1px solid #e3d4c2;
+  border-radius:7px;
+  background:#fcf8f1;
+  overflow:hidden;
+}
+details.answer summary{
+  list-style:none;
+  cursor:pointer;
+  padding:8px 12px;
+  color:var(--primary);
+  font-family:var(--sans);
+  font-size:12.5px;
+  letter-spacing:.04em;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  user-select:none;
+  transition:background .16s ease;
+}
+details.answer summary::-webkit-details-marker{display:none}
+details.answer summary::before{
+  content:"▸";
+  font-size:11px;
+  transition:transform .18s ease;
+}
+details.answer[open] summary::before{transform:rotate(90deg)}
+details.answer summary:hover{background:#f7eee3}
+.answer-body{
+  padding:0 14px 12px;
+  border-top:1px dashed #e3d4c2;
+  color:#3e342b;
+  font-size:15px;
+  line-height:1.82;
+}
+.answer-body p{margin:8px 0 0}
+.ans-key{
+  display:inline-block;
+  margin-right:8px;
+  color:var(--primary);
+  font-family:var(--sans);
+  font-weight:700;
+  letter-spacing:.08em;
+}
+.ans-letters{
+  font-family:var(--sans);
+  font-weight:700;
+  color:var(--primary-dark);
+  letter-spacing:.16em;
+}
+.page-foot{
+  max-width:960px;
+  margin:0 auto 40px;
+  padding:0 8px;
+  color:#7c6d5f;
+  font-family:var(--sans);
+  font-size:11.5px;
+  text-align:center;
+  letter-spacing:.03em;
+}
+.paper[hidden]{display:none}
+@media (max-width:760px){
+  .topbar-inner{padding:8px 12px;gap:8px}
+  .brand{font-size:16px}
+  .brand small{display:none}
+  .tabs{order:3;width:100%;margin-top:2px}
+  .tab{flex:1;justify-content:center;padding:7px 8px}
+  .tools{margin-left:auto}
+  .btn{padding:7px 10px;font-size:12px}
+  .paper{margin:12px 10px 30px;padding:28px 18px 38px}
+  .paper::before{inset:7px}
+  .paper-head h1{font-size:21px;line-height:1.5}
+  .subtitle{font-size:12.5px}
+  .meta-row{gap:7px 18px;font-size:12px}
+  .meta-row span + span::before{left:-11px}
+  .info-line{gap:6px 14px;font-size:12.5px}
+  .notice{padding:12px 13px;font-size:12.5px}
+  .section{margin-top:28px}
+  .section-title h2{font-size:18px}
+  .q-stem{font-size:15.5px}
+  .opts{grid-template-columns:1fr;margin-left:0;gap:5px}
+  .opt{font-size:14.5px}
+  .material,.asks,details.answer{margin-left:0}
+  .material{font-size:14px;padding:12px 13px}
+  .asks{font-size:14.5px}
+  .answer-body{font-size:14px}
+  .page-foot{font-size:10.5px;padding:0 16px}
+}
+@media print{
+  @page{size:A4;margin:16mm 15mm}
+  html,body{background:#fff}
+  body{font-size:10.5pt;line-height:1.65}
+  .topbar,.page-foot,.no-print{display:none!important}
+  .paper{
+    max-width:none;
+    margin:0;
+    padding:0;
+    border:0;
+    box-shadow:none;
+  }
+  .paper::before,.paper::after{display:none}
+  .paper-head{padding-top:0}
+  .paper-head h1{font-size:20pt}
+  .eyebrow{font-size:8pt}
+  .subtitle,.meta-row,.info-line,.notice{font-size:9.5pt}
+  .notice{background:#faf5ec!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .section{margin-top:18px}
+  .section-title h2{font-size:13pt}
+  .q{padding:9px 0}
+  .q-stem{font-size:10.5pt}
+  .opts{gap:3px 18px}
+  .opt{font-size:10pt}
+  .material{background:#faf5ec!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  details.answer{display:block;border:0;background:transparent;margin-left:2.35em}
+  details.answer > summary{display:none}
+  details.answer:not([open]){display:none}
+  details.answer[open] .answer-body{border:0;padding:4px 0 0;font-size:10pt}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">习概期末模拟卷<small>两套 · 每套40题 · 满分100</small></div>
+    <nav class="tabs" id="tabs" aria-label="试卷切换"></nav>
+    <div class="tools">
+      <button class="btn ghost" id="toggleAll" type="button">展开全部答案</button>
+      <button class="btn solid" id="printBtn" type="button" title="按当前答案展开状态打印">打印试卷</button>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="page-foot">客观题选自课程题库，主观题依据课程重点编写；参考答案仅供复习参考。</footer>
+
+<script>/*__EXAM_DATA__*/</script>
+<script>
+(function () {
+  'use strict';
+
+  var DATA = window.EXAM_DATA;
+  var app = document.getElementById('app');
+  var tabs = document.getElementById('tabs');
+  var toggleAllBtn = document.getElementById('toggleAll');
+  var printBtn = document.getElementById('printBtn');
+  var validIds = DATA.papers.map(function (paper) { return paper.id; });
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function letterAt(index) {
+    return 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.charAt(index);
+  }
+
+  function renderAnswer(question) {
+    var body;
+    if (question.type === 'single' || question.type === 'multi') {
+      body = '<p><span class="ans-key">答案</span><span class="ans-letters">' +
+        escapeHtml(question.ans.split('').join(' ')) + '</span></p>';
+    } else {
+      body = question.answer.map(function (paragraph) {
+        return '<p>' + escapeHtml(paragraph) + '</p>';
+      }).join('');
+    }
+    return '<details class="answer"><summary>参考答案</summary><div class="answer-body">' + body + '</div></details>';
+  }
+
+  function renderQuestion(question, paperId) {
+    var html = '<article class="q" id="q-' + paperId + '-' + question.n + '">';
+    html += '<div class="q-head"><span class="q-no">' + question.n + '.</span><div class="q-stem">';
+
+    if (question.type === 'material') {
+      html += '<p>' + escapeHtml(question.q) + '</p></div></div>';
+      html += '<div class="material"><span class="material-label">材料</span>' + escapeHtml(question.material) + '</div>';
+      html += '<div class="asks">';
+      question.asks.forEach(function (ask, index) {
+        html += '<p><span class="subq">（' + (index + 1) + '）</span>' + escapeHtml(ask) + '</p>';
+      });
+      html += '</div>';
+    } else {
+      html += '<p>' + escapeHtml(question.q) + '</p></div></div>';
+      if (question.opts && question.opts.length) {
+        html += '<div class="opts">';
+        question.opts.forEach(function (option, index) {
+          html += '<div class="opt"><span class="opt-label">' + letterAt(index) + '</span><span>' +
+            escapeHtml(option) + '</span></div>';
+        });
+        html += '</div>';
+      }
+    }
+
+    html += renderAnswer(question);
+    html += '</article>';
+    return html;
+  }
+
+  function renderPaper(paper) {
+    var html = '<article class="paper" data-paper="' + paper.id + '" id="paper-' + paper.id + '">';
+    html += '<header class="paper-head">';
+    html += '<div class="eyebrow">期末复习 · 模拟试卷</div>';
+    html += '<h1>' + escapeHtml(paper.title) + '</h1>';
+    html += '<div class="subtitle">' + escapeHtml(paper.subtitle) + '</div>';
+    html += '<div class="meta-row"><span>考试时间：120分钟</span><span>满分：100分</span><span>闭卷</span></div>';
+    html += '</header>';
+    html += '<div class="info-line"><span>姓名：____________</span><span>学号：____________</span><span>班级：____________</span></div>';
+    html += '<div class="notice"><strong>考试说明</strong><ol>';
+    paper.notes.forEach(function (note) {
+      html += '<li>' + escapeHtml(note) + '</li>';
+    });
+    html += '</ol></div>';
+
+    paper.sections.forEach(function (section) {
+      html += '<section class="section" id="' + paper.id + '-' + section.key + '">';
+      html += '<div class="section-title"><h2>' + escapeHtml(section.title) + '</h2><span>' +
+        escapeHtml(section.meta) + '</span></div>';
+      section.questions.forEach(function (question) {
+        html += renderQuestion(question, paper.id);
+      });
+      html += '</section>';
+    });
+
+    html += '</article>';
+    return html;
+  }
+
+  function currentPaperId() {
+    var hash = window.location.hash.replace('#', '');
+    return validIds.indexOf(hash) >= 0 ? hash : DATA.papers[0].id;
+  }
+
+  function visiblePaper() {
+    return document.querySelector('.paper:not([hidden])');
+  }
+
+  function updateToggleLabel() {
+    var paper = visiblePaper();
+    if (!paper) return;
+    var details = paper.querySelectorAll('details.answer');
+    var allOpen = details.length > 0 && Array.prototype.every.call(details, function (item) {
+      return item.open;
+    });
+    toggleAllBtn.textContent = allOpen ? '收起全部答案' : '展开全部答案';
+  }
+
+  function activatePaper(id, shouldScroll) {
+    if (validIds.indexOf(id) < 0) id = DATA.papers[0].id;
+    document.querySelectorAll('.paper').forEach(function (paper) {
+      paper.hidden = paper.getAttribute('data-paper') !== id;
+    });
+    document.querySelectorAll('.tab').forEach(function (tab) {
+      var active = tab.getAttribute('data-paper') === id;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    if (window.location.hash !== '#' + id) {
+      history.replaceState(null, '', '#' + id);
+    }
+    updateToggleLabel();
+    if (shouldScroll) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function renderTabs() {
+    tabs.innerHTML = DATA.papers.map(function (paper) {
+      return '<button class="tab" type="button" role="tab" data-paper="' + paper.id +
+        '" aria-selected="false"><b>' + escapeHtml(paper.label) + '</b><span>' +
+        escapeHtml(paper.short) + '</span></button>';
+    }).join('');
+  }
+
+  renderTabs();
+  app.innerHTML = DATA.papers.map(renderPaper).join('');
+
+  tabs.addEventListener('click', function (event) {
+    var button = event.target.closest('.tab');
+    if (!button) return;
+    activatePaper(button.getAttribute('data-paper'), true);
+  });
+
+  window.addEventListener('hashchange', function () {
+    activatePaper(currentPaperId(), false);
+  });
+
+  toggleAllBtn.addEventListener('click', function () {
+    var paper = visiblePaper();
+    if (!paper) return;
+    var details = paper.querySelectorAll('details.answer');
+    var allOpen = details.length > 0 && Array.prototype.every.call(details, function (item) {
+      return item.open;
+    });
+    details.forEach(function (item) {
+      item.open = !allOpen;
+    });
+    updateToggleLabel();
+  });
+
+  app.addEventListener('toggle', function () {
+    updateToggleLabel();
+  }, true);
+
+  printBtn.addEventListener('click', function () {
+    window.print();
+  });
+
+  activatePaper(currentPaperId(), false);
+})();
+</script>
+</body>
+</html>
